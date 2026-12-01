@@ -2,7 +2,7 @@
 
 Application mobile d'accompagnement pour les femmes touchées par le cancer du sein : compagnon conversationnel (darija, français, arabe standard), fiches médicales validées, annuaire de services et espace santé. L'application ne pose aucun diagnostic et oriente vers un humain en cas de détresse.
 
-Projet étudiant (équipe de 5). Toutes les données sont **fictives**.
+Projet étudiant (équipe de 3). Toutes les données sont **fictives**.
 
 ## Statut
 
