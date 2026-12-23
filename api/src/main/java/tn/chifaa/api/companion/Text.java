@@ -3,6 +3,7 @@ package tn.chifaa.api.companion;
 import java.text.Normalizer;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 /** Text helpers shared by the library search and the companion. */
 public final class Text {
@@ -24,11 +25,10 @@ public final class Text {
 
     /**
      * True when the phrase begins at the start of a word. The end is left free, so "suicid" finds "suicidaire".
-     * In Arabic, "and" and "the" are glued to the next word, so they are accepted before the phrase.
+     * Arabic glues small words to the next one (and, so, with, for, like, the), so they are accepted in front.
      */
     public static boolean contains(String normalizedText, String normalizedPhrase) {
-        String text = " " + normalizedText;
-        return List.of(" ", " و", " ال", " وال", " ف", " ب").stream().anyMatch(p -> text.contains(p + normalizedPhrase));
+        return Pattern.compile("(^| )[وف]?[بلك]?(ال|ل)?" + Pattern.quote(normalizedPhrase)).matcher(normalizedText).find();
     }
 
     /** Returns Darija, French, MSA or Mixed. A simple word list, not a language model. */
