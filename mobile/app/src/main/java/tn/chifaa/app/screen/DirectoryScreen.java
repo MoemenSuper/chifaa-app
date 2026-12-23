@@ -8,6 +8,7 @@ import androidx.annotation.Nullable;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import tn.chifaa.app.BaseActivity;
 import tn.chifaa.app.Codes;
 import tn.chifaa.app.Dates;
@@ -17,9 +18,16 @@ import tn.chifaa.app.data.Models;
 import tn.chifaa.app.databinding.ItemServiceBinding;
 import tn.chifaa.app.databinding.ScreenDirectoryBinding;
 import tn.chifaa.app.databinding.SheetServiceBinding;
+import tn.chifaa.app.view.TileDrawable;
 
 /** M6. Directory. The whole list is kept on the phone, so the filters work without a network. */
 public class DirectoryScreen extends Screen {
+    /** A service wears the tiles of the matching topic of the library. */
+    private static final Map<String, String> PATTERNS = Map.of(
+            "Oncology", "Treatments", "Psychological", "Emotional support", "Legal", "Rights and aid",
+            "Fertility", "Fertility", "Financial", "Rights and aid", "Peer support", "Emotional support",
+            "Prosthesis and wigs", "Body image", "Transport", "Daily life", "CNAM assistance", "Rights and aid");
+
     private ScreenDirectoryBinding ui;
     private Rows<Models.Organisation> rows;
     private List<Models.Organisation> all = new ArrayList<>();
@@ -97,6 +105,7 @@ public class DirectoryScreen extends Screen {
 
     private void fill(View line, Models.Organisation service) {
         ItemServiceBinding row = ItemServiceBinding.bind(line);
+        TileDrawable.show(row.serviceTiles, PATTERNS.get(service.serviceType), service.orgId.hashCode(), 32);
         row.serviceName.setText(service.orgName);
         row.serviceText.setText(getString(R.string.two_parts, Codes.SERVICE.label(requireContext(), service.serviceType),
                 Codes.GOVERNORATE.label(requireContext(), service.governorate)));
@@ -109,6 +118,7 @@ public class DirectoryScreen extends Screen {
     private void details(Models.Organisation service) {
         BottomSheetDialog dialog = new BottomSheetDialog(requireContext());
         SheetServiceBinding page = SheetServiceBinding.inflate(getLayoutInflater());
+        TileDrawable.show(page.tiles, PATTERNS.get(service.serviceType), service.orgId.hashCode(), 56);
         page.name.setText(service.orgName);
         page.type.setText(getString(R.string.two_parts, Codes.SERVICE.label(requireContext(), service.serviceType),
                 Codes.GOVERNORATE.label(requireContext(), service.governorate)));

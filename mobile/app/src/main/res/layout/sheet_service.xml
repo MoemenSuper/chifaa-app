@@ -11,6 +11,14 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/tiles"
+            style="@style/Tiles"
+            android:layout_width="match_parent"
+            android:layout_height="112dp"
+            android:layout_marginBottom="20dp"
+            android:contentDescription="@null" />
+
         <TextView
             android:id="@+id/name"
             style="@style/Text.Title"
