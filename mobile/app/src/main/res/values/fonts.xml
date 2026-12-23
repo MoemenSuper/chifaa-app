@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Titles inside lists. Arabic calligraphy is hard to read at this size, so Arabic uses the text font. -->
+    <item name="heading" type="font">@font/ruqaa_bold</item>
+</resources>

@@ -68,8 +68,8 @@
         <item name="android:lineHeight" tools:targetApi="p">40sp</item>
     </style>
     <style name="Text.Heading">
-        <item name="android:fontFamily">@font/ruqaa_bold</item>
-        <item name="fontFamily">@font/ruqaa_bold</item>
+        <item name="android:fontFamily">@font/heading</item>
+        <item name="fontFamily">@font/heading</item>
         <item name="android:textSize">23sp</item>
         <item name="lineHeight">31sp</item>
         <item name="android:lineHeight" tools:targetApi="p">31sp</item>
@@ -131,7 +131,7 @@
     <style name="Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/surface</item>
         <item name="boxBackgroundMode">outline</item>
-        <item name="boxStrokeColor">@color/rose</item>
+        <item name="boxStrokeColor">@color/field_stroke</item>
         <item name="hintTextColor">@color/ink_soft</item>
         <item name="boxCornerRadiusTopStart">20dp</item>
         <item name="boxCornerRadiusBottomEnd">20dp</item>
@@ -140,7 +140,7 @@
     </style>
     <style name="Field.Menu" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="boxBackgroundColor">@color/surface</item>
-        <item name="boxStrokeColor">@color/rose</item>
+        <item name="boxStrokeColor">@color/field_stroke</item>
         <item name="hintTextColor">@color/ink_soft</item>
         <item name="boxCornerRadiusTopStart">20dp</item>
         <item name="boxCornerRadiusBottomEnd">20dp</item>
