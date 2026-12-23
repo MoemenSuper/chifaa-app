@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Common -->
+    <string name="back">رجوع</string>
+    <string name="retry">أعيدي المحاولة</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="close">إغلاق</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="no_answer">أفضّل عدم الإجابة</string>
+    <string name="continue_">متابعة</string>
+    <string name="loading">لحظة من فضلك…</string>
+    <string name="list_separator">"، "</string>
+    <string name="label_value">%1$s: %2$s</string>
+    <string name="two_parts">%1$s · %2$s</string>
+    <string name="saved">تم الحفظ.</string>
+    <string name="offline_notice">لا يوجد اتصال. إليك ما اطلعت عليه سابقا.</string>
+    <string name="offline_directory">لا يوجد اتصال. الدليل المحفوظ يبقى متاحا.</string>
+    <string name="fictional">محتوى خيالي – غير مصادق عليه</string>
+
+    <!-- Errors -->
+    <string name="error_offline">لا يوجد اتصال. تحققي من الشبكة ثم أعيدي المحاولة.</string>
+    <string name="error_unknown">حدث خلل ما. أعيدي المحاولة بعد قليل.</string>
+    <string name="error_phone">يجب أن يتكون الرقم من 8 أرقام.</string>
+    <string name="error_wrong_code">هذا الرمز غير صحيح.</string>
+    <string name="error_code_expired">انتهت صلاحية الرمز. اطلبي رمزا جديدا.</string>
+    <string name="error_too_many">محاولات كثيرة. انتظري خمس دقائق.</string>
+    <string name="error_consent_text">تغيّر نص الموافقات. حدّثي التطبيق.</string>
+    <string name="error_already_requested">هذا الطلب قيد المعالجة.</string>
+    <string name="error_choose">اختاري إجابة.</string>
+    <string name="session_ended">تم تسجيل خروجك. سجّلي الدخول من جديد.</string>
+
+    <!-- Sign-up -->
+    <string name="app_name">شفاء</string>
+    <string name="welcome_title">شفاء، رفيقة دربك</string>
+    <string name="welcome_text">إجابات واضحة، وخدمات قريبة منك، ومساحة خاصة بك. بالعربية والتونسية والفرنسية.</string>
+    <string name="welcome_limits">شفاء لا يقدّم أي تشخيص ولا أي جرعة. في ما يخص صحتك، فريقك الطبي وحده يقرر معك.</string>
+    <string name="welcome_fictional">مشروع طلابي: كل المحتويات والخدمات خيالية.</string>
+    <string name="start">إنشاء مساحتي</string>
+    <string name="have_account">لدي حساب</string>
+    <string name="step_progress">الخطوة %1$d من 5</string>
+    <string name="age_title">هل عمرك 18 سنة أو أكثر؟</string>
+    <string name="age_text">شفاء مخصص للنساء البالغات.</string>
+    <string name="age_yes">نعم، عمري 18 سنة أو أكثر</string>
+    <string name="age_no">لا، أنا أصغر</string>
+    <string name="minor_title">لست وحدك</string>
+    <string name="minor_text">شفاء ليس موجها بعد لمن هن دون 18 سنة، ولم نسجّل أي شيء.\n\nتحدثي مع شخص بالغ تثقين به: أحد والديك، أو ممرضة المدرسة، أو طبيبك. يمكنه مرافقتك إلى الشخص المناسب.</string>
+    <string name="minor_help">عرض جهات المساعدة</string>
+    <string name="consent_service_title">استعمال شفاء</string>
+    <string name="consent_service_text">لكي يعمل التطبيق نحتفظ بفئتك العمرية وولايتك ولغتك ومحادثاتك مع الرفيق.\n\nرقمك مشفّر ومحفوظ في مكان منفصل. في كل مكان آخر أنت معرّف بلا اسم.</string>
+    <string name="consent_service_needed">بدون هذه الموافقة لا يمكن للتطبيق أن يعمل. لم يتم تسجيل أي شيء.</string>
+    <string name="consent_health_title">بياناتي الصحية</string>
+    <string name="consent_health_text">إذا أردت، يمكنك تسجيل مسارك والآثار الجانبية لمتابعتها مع الوقت.\n\nأنت وحدك ترينها في التطبيق. إذا رفضت تبقى هذه المساحة مخفية ويعمل كل الباقي.</string>
+    <string name="consent_survey_title">إبداء رأيي</string>
+    <string name="consent_survey_text">استبيان قصير يساعدنا على فهم ما ينقص النساء. تُستعمل إجاباتك لتحسين شفاء.\n\nهذا اختياري.</string>
+    <string name="consent_revocable">يمكنك تغيير رأيك في أي وقت من «بياناتي».</string>
+    <string name="accept">أوافق</string>
+    <string name="refuse">أرفض</string>
+    <string name="phone_title">رقمك</string>
+    <string name="phone_text">يُستعمل فقط للتعرف عليك. ستتلقين رمزا.</string>
+    <string name="phone_hint">رقم الهاتف</string>
+    <string name="phone_demo">للتجربة: استعملي رقما وهميا يبدأ بـ 00، مثل 00 123 456.</string>
+    <string name="send_code">استلام الرمز</string>
+    <string name="code_title">الرمز المستلم</string>
+    <string name="code_hint">رمز من 6 أرقام</string>
+    <string name="code_sms">رسالة تجريبية: رمزك هو %1$s</string>
+    <string name="code_again">إرسال رمز جديد</string>
+    <string name="verify">تحقق</string>
+    <string name="profile_title">أخيرا، لنتعارف</string>
+    <string name="profile_text">الاسم اختياري. يمكن استعمال لقب.</string>
+    <string name="name_hint">الاسم أو اللقب (اختياري)</string>
+    <string name="age_hint">الفئة العمرية</string>
+    <string name="governorate_hint">الولاية</string>
+    <string name="language_hint">لغة محادثاتك</string>
+    <string name="create_account">الدخول إلى مساحتي</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_chat">الرفيق</string>
+    <string name="nav_library">البطاقات</string>
+    <string name="nav_directory">الدليل</string>
+    <string name="nav_me">أنا</string>
+
+    <!-- Home -->
+    <string name="hello">مرحبا</string>
+    <string name="hello_name">مرحبا %1$s</string>
+    <string name="need_help">أحتاج مساعدة</string>
+    <string name="ask_prompt">ما الذي يشغل بالك؟</string>
+    <string name="ask_hint">اطرحي سؤالك على الرفيق</string>
+    <string name="health_title">مساحتي الصحية</string>
+    <string name="health_never">سجّلي كيف حالك. بعد أسابيع قليلة سترين ما يتغير.</string>
+    <string name="health_last">آخر متابعة: %1$s</string>
+    <string name="health_checkin">متابعة اليوم</string>
+    <string name="health_open">فتح مساحتي</string>
+    <string name="read_today">للقراءة</string>
+    <string name="read_fertility">من أجلك، حول الخصوبة</string>
+    <string name="game_title">ثلاثة اختبارات صغيرة</string>
+    <string name="game_text">تعلّمي باللعب، دون علامات.</string>
+    <string name="survey_title">إبداء رأيي</string>
+    <string name="survey_text">أربعة أسئلة، دقيقتان.</string>
+
+    <!-- Chat -->
+    <string name="chat_title">الرفيق</string>
+    <string name="chat_limits">أجيب اعتمادا على بطاقات المكتبة. لا أقدّم تشخيصا ولا جرعات.</string>
+    <string name="chat_hint">اكتبي هنا</string>
+    <string name="chat_send">إرسال</string>
+    <string name="chat_history">المحادثات السابقة</string>
+    <string name="chat_new">محادثة جديدة</string>
+    <string name="chat_empty_history">ستظهر محادثاتك هنا.</string>
+    <string name="chat_read_sheet">قراءة البطاقة: %1$s</string>
+    <string name="chat_open_sheet">قراءة البطاقة</string>
+    <string name="chat_open_directory">البحث في الدليل</string>
+    <string name="chat_rate">هل ساعدتك هذه الإجابة؟</string>
+    <string name="chat_rate_value">تقييم %1$d من 5</string>
+    <string name="chat_you">أنت</string>
+    <string name="chat_welcome">مرحبا. أنا برنامج ولست شخصا، لكن يمكنني أن أبحث معك. عمّ تريدين التحدث؟</string>
+    <string name="chat_try_1">لا أنام جيدا هذه الأيام</string>
+    <string name="chat_try_2">ما هي الوثائق المطلوبة للكنام؟</string>
+    <string name="chat_try_3">كيف أتحدث مع أطفالي؟</string>
+
+    <!-- Help -->
+    <string name="help_title">لست وحدك</string>
+    <string name="help_text">إذا كنت في خطر الآن فلا تبقي وحدك: اتصلي بالنجدة أو اطلبي من أحد الاتصال، أو التحقي بشخص ما.</string>
+    <string name="help_call_trusted">الاتصال بشخص أثق به</string>
+    <string name="help_directory">إيجاد خدمة إنصات</string>
+    <string name="help_call">الاتصال بـ %1$s</string>
+
+    <!-- Library -->
+    <string name="library_title">المكتبة</string>
+    <string name="library_search">البحث عن كلمة</string>
+    <string name="library_all">الكل</string>
+    <string name="library_empty">لا توجد بطاقة مطابقة. جرّبي كلمة أو لغة أخرى.</string>
+    <string name="library_empty_offline">لا توجد بطاقات محفوظة بعد. البطاقات التي تفتحينها ستبقى متاحة دون اتصال.</string>
+    <string name="sheet_source">المصدر</string>
+    <string name="sheet_review">تاريخ المراجعة</string>
+    <string name="sheet_evidence">مستوى الدليل</string>
+    <string name="sheet_version">النسخة</string>
+    <string name="sheet_care">هذه البطاقة لا تعوّض رأي فريقك الطبي.</string>
+
+    <!-- Directory -->
+    <string name="directory_title">الدليل</string>
+    <string name="directory_everywhere">كامل تونس</string>
+    <string name="directory_empty">لا توجد خدمة هنا حاليا. جرّبي ولاية مجاورة.</string>
+    <string name="directory_call">اتصال</string>
+    <string name="directory_call_name">الاتصال بـ %1$s</string>
+    <string name="directory_address">العنوان</string>
+    <string name="directory_phone">الهاتف</string>
+    <string name="directory_languages">اللغات</string>
+    <string name="directory_cost">التكلفة</string>
+    <string name="directory_verified">تم التحقق في %1$s</string>
+
+    <!-- Health -->
+    <string name="health_history">متابعاتي</string>
+    <string name="health_chart">عدد الآثار التي شعرت بها في كل متابعة</string>
+    <string name="health_chart_value">%1$s، الآثار: %2$d</string>
+    <string name="health_none">لا آثار في ذلك اليوم</string>
+    <string name="health_journey">مساري</string>
+    <string name="health_edit">تعديل مساري</string>
+    <string name="health_journey_empty">لم يُملأ أي شيء، ولا شيء إجباري.</string>
+    <string name="checkin_title">كيف حالك؟</string>
+    <string name="checkin_text">المسي ما تشعرين به. إذا كان كل شيء بخير فاحفظي دون اختيار.</string>
+    <string name="checkin_date">التاريخ: %1$s</string>
+    <string name="checkin_warning">أثر جديد أو قوي جدا أو يقلقك؟ اتصلي بفريقك الطبي دون انتظار.</string>
+    <string name="care_title">مساري</string>
+    <string name="care_text">أجيبي عما تريدين. تبقى هذه المعلومات في مساحتك.</string>
+    <string name="care_cancer">نوع السرطان</string>
+    <string name="care_phase">مرحلة المسار</string>
+    <string name="care_period">مدة التشخيص</string>
+    <string name="care_year">سنة التشخيص</string>
+    <string name="care_year_error">اكتبي سنة بين 1950 و%1$d.</string>
+    <string name="care_facility">مكان العلاج</string>
+    <string name="care_treatments">العلاجات المتلقاة</string>
+    <string name="care_fertility">هل تريدين معلومات حول الخصوبة؟</string>
+
+    <!-- Me -->
+    <string name="me_title">أنا</string>
+    <string name="me_profile">ملفي</string>
+    <string name="me_reading">راحة القراءة</string>
+    <string name="me_app_language">لغة التطبيق</string>
+    <string name="me_text_size">حجم النص</string>
+    <string name="me_text_sample">سيكون النص بهذا الحجم.</string>
+    <string name="me_lock">قفل التطبيق</string>
+    <string name="me_lock_text">البصمة أو الوجه أو رمز الهاتف عند كل فتح.</string>
+    <string name="me_lock_impossible">فعّلي أولا رمزا أو بصمة في إعدادات الهاتف.</string>
+    <string name="me_data">بياناتي</string>
+    <string name="me_data_text">موافقاتي، نسخة من بياناتي، والحذف.</string>
+    <string name="me_logout">تسجيل الخروج</string>
+    <string name="lock_title">فتح شفاء</string>
+    <string name="lock_button">فتح القفل</string>
+
+    <!-- My data -->
+    <string name="data_title">بياناتي</string>
+    <string name="data_intro">هي ملك لك. هنا ترين موافقاتك وتغيّرينها، وتغادرين متى شئت.</string>
+    <string name="data_service_off">لقد سحبت موافقتك على الاستعمال. هذه الصفحة فقط تبقى مفتوحة. أعيدي موافقتك لاستعادة التطبيق أو اطلبي حذف الحساب.</string>
+    <string name="data_consents">موافقاتي</string>
+    <string name="data_given">مُنحت في %1$s</string>
+    <string name="data_not_given">لم تُمنح</string>
+    <string name="data_withdraw">سحب</string>
+    <string name="data_give">منح</string>
+    <string name="data_withdraw_title">سحب هذه الموافقة؟</string>
+    <string name="data_withdraw_service">سيُغلق التطبيق ما عدا هذه الصفحة. تبقى بياناتك ما لم تطلبي حذفها.</string>
+    <string name="data_withdraw_health">ستُخفى مساحتك الصحية ولن يتمكن أحد من قراءة هذه البيانات. ستعود إذا أعدت موافقتك.</string>
+    <string name="data_withdraw_survey">لن يُعرض عليك الاستبيان بعد الآن.</string>
+    <string name="data_export">الاحتفاظ بنسخة</string>
+    <string name="data_export_text">ملف فيه كل ما يعرفه التطبيق عنك. احفظيه في مكان آمن: فهو يحتوي على رقمك.</string>
+    <string name="data_export_json">ملف JSON</string>
+    <string name="data_export_csv">جدول CSV</string>
+    <string name="data_exported">تم حفظ نسختك.</string>
+    <string name="data_delete">حذف حسابي</string>
+    <string name="data_delete_text">يعالج أحد أعضاء الفريق الطلب. يُمحى كل شيء ما عدا إثبات موافقاتك وهذا الطلب، دون اسمك.</string>
+    <string name="data_delete_ask">طلب الحذف</string>
+    <string name="data_delete_confirm">طلب الحذف النهائي؟</string>
+    <string name="data_requests">طلباتي</string>
+    <string name="data_request_open">استُلم في %1$s، قيد المعالجة</string>
+    <string name="data_request_closed">عولج في %1$s</string>
+
+    <!-- Game -->
+    <string name="game_list_title">التعلم باللعب</string>
+    <string name="game_list_text">أجيبي، اقرئي درسا قصيرا، ثم أجيبي من جديد. سترين ما تعلمته.</string>
+    <string name="game_not_started">لم تُجرّب بعد</string>
+    <string name="game_best">أفضل نتيجة: %1$d من 100</string>
+    <string name="game_before">قبل الدرس</string>
+    <string name="game_after">بعد الدرس</string>
+    <string name="game_question">السؤال %1$d من %2$d</string>
+    <string name="game_lesson">الدرس</string>
+    <string name="game_pre_score">حتى الآن: %1$d من 100. اقرئي ثم أعيدي المحاولة.</string>
+    <string name="game_again">الإجابة من جديد</string>
+    <string name="game_result">%1$d من 100</string>
+    <string name="game_result_from">قبل الدرس: %1$d</string>
+    <string name="game_right">إجابة صحيحة</string>
+    <string name="game_wrong">إجابتك: %1$s\nالصحيحة: %2$s</string>
+    <string name="game_finish">العودة إلى الاختبارات</string>
+
+    <!-- Survey -->
+    <string name="survey_needs">ما الذي ينقصك اليوم؟</string>
+    <string name="survey_sources">على من يمكنك الاعتماد؟</string>
+    <string name="survey_satisfaction">هل يساعدك شفاء؟</string>
+    <string name="survey_comments">هل لديك شيء آخر تقولينه؟ (اختياري)</string>
+    <string name="survey_send">إرسال إجاباتي</string>
+    <string name="survey_done">شكرا. وصلت إجاباتك.</string>
+</resources>

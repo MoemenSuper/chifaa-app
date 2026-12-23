@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same order as codes.xml. -->
+<resources>
+    <string-array name="age_labels">
+        <item>من 18 إلى 29 سنة</item>
+        <item>من 30 إلى 39 سنة</item>
+        <item>من 40 إلى 49 سنة</item>
+        <item>من 50 إلى 59 سنة</item>
+        <item>60 سنة فأكثر</item>
+    </string-array>
+    <string-array name="governorate_labels">
+        <item>أريانة</item>
+        <item>باجة</item>
+        <item>بن عروس</item>
+        <item>بنزرت</item>
+        <item>قابس</item>
+        <item>قفصة</item>
+        <item>جندوبة</item>
+        <item>القيروان</item>
+        <item>القصرين</item>
+        <item>قبلي</item>
+        <item>الكاف</item>
+        <item>المهدية</item>
+        <item>منوبة</item>
+        <item>مدنين</item>
+        <item>المنستير</item>
+        <item>نابل</item>
+        <item>صفاقس</item>
+        <item>سيدي بوزيد</item>
+        <item>سليانة</item>
+        <item>سوسة</item>
+        <item>تطاوين</item>
+        <item>توزر</item>
+        <item>تونس</item>
+        <item>زغوان</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>التونسية</item>
+        <item>الفرنسية</item>
+        <item>العربية</item>
+        <item>مزيج</item>
+    </string-array>
+    <string-array name="cancer_labels">
+        <item>الثدي</item>
+        <item>عنق الرحم</item>
+        <item>آخر</item>
+        <item>@string/no_answer</item>
+    </string-array>
+    <string-array name="phase_labels">
+        <item>تشخيص حديث</item>
+        <item>في انتظار العلاج</item>
+        <item>خلال العلاج</item>
+        <item>متابعة بعد العلاج</item>
+        <item>هدأة المرض</item>
+        <item>عودة المرض</item>
+        <item>@string/no_answer</item>
+    </string-array>
+    <string-array name="period_labels">
+        <item>أقل من سنة</item>
+        <item>من سنة إلى سنتين</item>
+        <item>من 3 إلى 5 سنوات</item>
+        <item>أكثر من 5 سنوات</item>
+    </string-array>
+    <string-array name="facility_labels">
+        <item>مستشفى عمومي</item>
+        <item>مصحة خاصة</item>
+        <item>خارج البلاد</item>
+        <item>@string/no_answer</item>
+    </string-array>
+    <string-array name="treatment_labels">
+        <item>جراحة</item>
+        <item>ترميم</item>
+        <item>علاج كيميائي</item>
+        <item>علاج بالأشعة</item>
+        <item>علاج هرموني</item>
+        <item>علاج موجّه</item>
+        <item>علاج مناعي</item>
+    </string-array>
+    <string-array name="effect_labels">
+        <item>تعب</item>
+        <item>غثيان</item>
+        <item>تساقط الشعر</item>
+        <item>ألم</item>
+        <item>انتفاخ الذراع</item>
+        <item>هبات ساخنة</item>
+        <item>تغيرات في الجلد</item>
+        <item>صعوبة النوم</item>
+        <item>مزاج منخفض</item>
+        <item>تنميل</item>
+        <item>آخر</item>
+    </string-array>
+    <string-array name="service_labels">
+        <item>الأورام</item>
+        <item>دعم نفسي</item>
+        <item>مساعدة قانونية</item>
+        <item>الخصوبة</item>
+        <item>مساعدة مالية</item>
+        <item>مجموعات الدعم</item>
+        <item>بدائل وشعر مستعار</item>
+        <item>النقل</item>
+        <item>مساعدة الكنام</item>
+    </string-array>
+    <string-array name="cost_labels">
+        <item>مجاني</item>
+        <item>تتكفل به الكنام</item>
+        <item>بمقابل</item>
+        <item>يُسأل عنه</item>
+    </string-array>
+    <string-array name="need_labels">
+        <item>معلومات</item>
+        <item>دعم معنوي</item>
+        <item>مساعدة مالية</item>
+        <item>مساعدة قانونية</item>
+        <item>الحديث عن الخصوبة</item>
+        <item>مساعدة عملية</item>
+        <item>شيء آخر</item>
+    </string-array>
+    <string-array name="source_labels">
+        <item>عائلتي</item>
+        <item>نساء أخريات مريضات</item>
+        <item>جمعية</item>
+        <item>فريقي الطبي</item>
+        <item>الإنترنت</item>
+        <item>شفاء</item>
+    </string-array>
+    <string-array name="topic_labels">
+        <item>الفحوص</item>
+        <item>العلاجات</item>
+        <item>الآثار الجانبية</item>
+        <item>الخصوبة</item>
+        <item>الدعم المعنوي</item>
+        <item>التغذية</item>
+        <item>الحركة</item>
+        <item>الحقوق والمساعدات</item>
+        <item>الحياة اليومية</item>
+        <item>صورة الذات</item>
+    </string-array>
+    <string-array name="evidence_labels">
+        <item>مرتفع</item>
+        <item>متوسط</item>
+        <item>منخفض</item>
+        <item>رأي خبير</item>
+    </string-array>
+    <string-array name="purpose_labels">
+        <item>استعمال شفاء</item>
+        <item>بياناتي الصحية</item>
+        <item>إبداء رأيي</item>
+    </string-array>
+    <string-array name="request_labels">
+        <item>طلب اطلاع</item>
+        <item>تصحيح</item>
+        <item>حذف الحساب</item>
+        <item>سحب موافقة</item>
+        <item>حادث</item>
+    </string-array>
+</resources>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same order as codes.xml. -->
+<resources>
+    <string-array name="age_labels">
+        <item>18 à 29 ans</item>
+        <item>30 à 39 ans</item>
+        <item>40 à 49 ans</item>
+        <item>50 à 59 ans</item>
+        <item>60 ans et plus</item>
+    </string-array>
+    <string-array name="governorate_labels">
+        <item>Ariana</item>
+        <item>Béja</item>
+        <item>Ben Arous</item>
+        <item>Bizerte</item>
+        <item>Gabès</item>
+        <item>Gafsa</item>
+        <item>Jendouba</item>
+        <item>Kairouan</item>
+        <item>Kasserine</item>
+        <item>Kébili</item>
+        <item>Le Kef</item>
+        <item>Mahdia</item>
+        <item>La Manouba</item>
+        <item>Médenine</item>
+        <item>Monastir</item>
+        <item>Nabeul</item>
+        <item>Sfax</item>
+        <item>Sidi Bouzid</item>
+        <item>Siliana</item>
+        <item>Sousse</item>
+        <item>Tataouine</item>
+        <item>Tozeur</item>
+        <item>Tunis</item>
+        <item>Zaghouan</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>Tunisien</item>
+        <item>Français</item>
+        <item>Arabe</item>
+        <item>Un mélange</item>
+    </string-array>
+    <string-array name="cancer_labels">
+        <item>Sein</item>
+        <item>Col de l’utérus</item>
+        <item>Autre</item>
+        <item>@string/no_answer</item>
+    </string-array>
+    <string-array name="phase_labels">
+        <item>Diagnostic récent</item>
+        <item>En attente de traitement</item>
+        <item>En cours de traitement</item>
+        <item>Suivi après traitement</item>
+        <item>Rémission</item>
+        <item>Récidive</item>
+        <item>@string/no_answer</item>
+    </string-array>
+    <string-array name="period_labels">
+        <item>Moins d’un an</item>
+        <item>1 à 2 ans</item>
+        <item>3 à 5 ans</item>
+        <item>Plus de 5 ans</item>
+    </string-array>
+    <string-array name="facility_labels">
+        <item>Hôpital public</item>
+        <item>Clinique privée</item>
+        <item>À l’étranger</item>
+        <item>@string/no_answer</item>
+    </string-array>
+    <string-array name="treatment_labels">
+        <item>Chirurgie</item>
+        <item>Reconstruction</item>
+        <item>Chimiothérapie</item>
+        <item>Radiothérapie</item>
+        <item>Hormonothérapie</item>
+        <item>Thérapie ciblée</item>
+        <item>Immunothérapie</item>
+    </string-array>
+    <string-array name="effect_labels">
+        <item>Fatigue</item>
+        <item>Nausées</item>
+        <item>Perte de cheveux</item>
+        <item>Douleur</item>
+        <item>Bras gonflé</item>
+        <item>Bouffées de chaleur</item>
+        <item>Peau sensible</item>
+        <item>Sommeil difficile</item>
+        <item>Moral bas</item>
+        <item>Fourmillements</item>
+        <item>Autre</item>
+    </string-array>
+    <string-array name="service_labels">
+        <item>Oncologie</item>
+        <item>Soutien psychologique</item>
+        <item>Aide juridique</item>
+        <item>Fertilité</item>
+        <item>Aide financière</item>
+        <item>Groupes de paroles</item>
+        <item>Prothèses et perruques</item>
+        <item>Transport</item>
+        <item>Aide CNAM</item>
+    </string-array>
+    <string-array name="cost_labels">
+        <item>Gratuit</item>
+        <item>Pris en charge par la CNAM</item>
+        <item>Payant</item>
+        <item>À demander</item>
+    </string-array>
+    <string-array name="need_labels">
+        <item>Des informations</item>
+        <item>Un soutien moral</item>
+        <item>Une aide financière</item>
+        <item>Une aide juridique</item>
+        <item>Parler de fertilité</item>
+        <item>Une aide pratique</item>
+        <item>Autre chose</item>
+    </string-array>
+    <string-array name="source_labels">
+        <item>Ma famille</item>
+        <item>D’autres femmes malades</item>
+        <item>Une association</item>
+        <item>Mon équipe soignante</item>
+        <item>Internet</item>
+        <item>Chifaa</item>
+    </string-array>
+    <string-array name="topic_labels">
+        <item>Examens</item>
+        <item>Traitements</item>
+        <item>Effets secondaires</item>
+        <item>Fertilité</item>
+        <item>Soutien moral</item>
+        <item>Alimentation</item>
+        <item>Bouger</item>
+        <item>Droits et aides</item>
+        <item>Vie quotidienne</item>
+        <item>Image de soi</item>
+    </string-array>
+    <string-array name="evidence_labels">
+        <item>Élevé</item>
+        <item>Modéré</item>
+        <item>Faible</item>
+        <item>Avis d’expert</item>
+    </string-array>
+    <string-array name="purpose_labels">
+        <item>Utiliser Chifaa</item>
+        <item>Mes données de santé</item>
+        <item>Donner mon avis</item>
+    </string-array>
+    <string-array name="request_labels">
+        <item>Demande d’accès</item>
+        <item>Correction</item>
+        <item>Suppression du compte</item>
+        <item>Retrait d’un accord</item>
+        <item>Incident</item>
+    </string-array>
+</resources>

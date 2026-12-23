@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Codes of the data catalogue, in the same order as the labels of labels.xml. -->
+<resources>
+    <string-array name="age_codes" translatable="false">
+        <item>18–29</item>
+        <item>30–39</item>
+        <item>40–49</item>
+        <item>50–59</item>
+        <item>60+</item>
+    </string-array>
+    <string-array name="governorate_codes" translatable="false">
+        <item>TN-12</item>
+        <item>TN-31</item>
+        <item>TN-13</item>
+        <item>TN-23</item>
+        <item>TN-81</item>
+        <item>TN-71</item>
+        <item>TN-32</item>
+        <item>TN-41</item>
+        <item>TN-42</item>
+        <item>TN-73</item>
+        <item>TN-33</item>
+        <item>TN-53</item>
+        <item>TN-14</item>
+        <item>TN-82</item>
+        <item>TN-52</item>
+        <item>TN-21</item>
+        <item>TN-61</item>
+        <item>TN-43</item>
+        <item>TN-34</item>
+        <item>TN-51</item>
+        <item>TN-83</item>
+        <item>TN-72</item>
+        <item>TN-11</item>
+        <item>TN-22</item>
+    </string-array>
+    <string-array name="language_codes" translatable="false">
+        <item>Darija</item>
+        <item>French</item>
+        <item>MSA</item>
+        <item>Mixed</item>
+    </string-array>
+    <string-array name="cancer_codes" translatable="false">
+        <item>Breast</item>
+        <item>Cervical</item>
+        <item>Other</item>
+        <item>Prefer not to say</item>
+    </string-array>
+    <string-array name="phase_codes" translatable="false">
+        <item>Newly diagnosed</item>
+        <item>Awaiting treatment</item>
+        <item>In active treatment</item>
+        <item>Post-treatment follow-up</item>
+        <item>Remission</item>
+        <item>Recurrence</item>
+        <item>Prefer not to say</item>
+    </string-array>
+    <string-array name="period_codes" translatable="false">
+        <item>&lt;1 yr</item>
+        <item>1–2 yrs</item>
+        <item>3–5 yrs</item>
+        <item>&gt;5 yrs</item>
+    </string-array>
+    <string-array name="facility_codes" translatable="false">
+        <item>Public hospital</item>
+        <item>Private clinic</item>
+        <item>Abroad</item>
+        <item>Prefer not to say</item>
+    </string-array>
+    <string-array name="treatment_codes" translatable="false">
+        <item>Surgery</item>
+        <item>Reconstruction</item>
+        <item>Chemotherapy</item>
+        <item>Radiotherapy</item>
+        <item>Hormone therapy</item>
+        <item>Targeted therapy</item>
+        <item>Immunotherapy</item>
+    </string-array>
+    <string-array name="effect_codes" translatable="false">
+        <item>Fatigue</item>
+        <item>Nausea</item>
+        <item>Hair loss</item>
+        <item>Pain</item>
+        <item>Arm swelling</item>
+        <item>Hot flushes</item>
+        <item>Skin changes</item>
+        <item>Sleep problems</item>
+        <item>Low mood</item>
+        <item>Tingling</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="service_codes" translatable="false">
+        <item>Oncology</item>
+        <item>Psychological</item>
+        <item>Legal</item>
+        <item>Fertility</item>
+        <item>Financial</item>
+        <item>Peer support</item>
+        <item>Prosthesis and wigs</item>
+        <item>Transport</item>
+        <item>CNAM assistance</item>
+    </string-array>
+    <string-array name="cost_codes" translatable="false">
+        <item>Free</item>
+        <item>Covered by CNAM</item>
+        <item>Paid</item>
+        <item>Unknown</item>
+    </string-array>
+    <string-array name="need_codes" translatable="false">
+        <item>Information</item>
+        <item>Emotional</item>
+        <item>Financial</item>
+        <item>Legal</item>
+        <item>Fertility</item>
+        <item>Practical</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="source_codes" translatable="false">
+        <item>Family</item>
+        <item>Peers</item>
+        <item>Association</item>
+        <item>Clinician</item>
+        <item>Online</item>
+        <item>CHIFAA</item>
+    </string-array>
+    <string-array name="topic_codes" translatable="false">
+        <item>Exams</item>
+        <item>Treatments</item>
+        <item>Side effects</item>
+        <item>Fertility</item>
+        <item>Emotional support</item>
+        <item>Nutrition</item>
+        <item>Physical activity</item>
+        <item>Rights and aid</item>
+        <item>Daily life</item>
+        <item>Body image</item>
+    </string-array>
+    <string-array name="evidence_codes" translatable="false">
+        <item>High</item>
+        <item>Moderate</item>
+        <item>Low</item>
+        <item>Expert opinion</item>
+    </string-array>
+    <string-array name="purpose_codes" translatable="false">
+        <item>Service use</item>
+        <item>Health data</item>
+        <item>Survey</item>
+    </string-array>
+    <string-array name="request_codes" translatable="false">
+        <item>Access request</item>
+        <item>Rectification</item>
+        <item>Deletion request</item>
+        <item>Consent withdrawal</item>
+        <item>Incident / breach</item>
+    </string-array>
+</resources>
