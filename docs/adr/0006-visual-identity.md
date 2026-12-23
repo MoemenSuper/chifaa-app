@@ -1,7 +1,7 @@
 # 0006. Visual identity: the wild rose of Zaghouan
 
 - **Date:** 2026-12-23
-- **Status:** Accepted
+- **Status:** Accepted, completed by 0010
 
 ## Context
 The app talks to women who are ill, in French and in Arabic. It must feel warm without being childish, avoid the clichés of the subject (ribbon, hospital blue), and stay readable for tired eyes.
