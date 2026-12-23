@@ -39,7 +39,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="-12dp"
             app:icon="@drawable/ic_forward"
-            app:iconGravity="end"
+            app:iconGravity="textEnd"
+            android:gravity="start|center_vertical"
+            android:textAlignment="viewStart"
             android:visibility="gone" />
 
         <TextView

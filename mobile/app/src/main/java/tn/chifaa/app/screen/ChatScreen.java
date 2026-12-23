@@ -115,7 +115,8 @@ public class ChatScreen extends Screen {
     private void add(Models.Message message) {
         messages.add(message);
         adapter.notifyItemInserted(messages.size() - 1);
-        ui.list.scrollToPosition(messages.size() - 1);
+        // An answer longer than the screen is shown from its first line.
+        ((LinearLayoutManager) ui.list.getLayoutManager()).scrollToPositionWithOffset(messages.size() - 1, 0);
     }
 
     private static class Holder extends RecyclerView.ViewHolder {

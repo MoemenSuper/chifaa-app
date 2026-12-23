@@ -17,13 +17,6 @@
         android:textColor="@color/on_wine"
         android:textDirection="firstStrong" />
 
-    <LinearLayout
-        android:id="@+id/resources"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="vertical" />
-
     <com.google.android.material.button.MaterialButton
         android:id="@+id/trusted"
         style="@style/Button.Primary"
@@ -43,4 +36,11 @@
         android:layout_marginTop="4dp"
         android:textColor="@color/on_wine"
         app:strokeColor="@color/on_wine" />
+
+    <LinearLayout
+        android:id="@+id/resources"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical" />
 </LinearLayout>
