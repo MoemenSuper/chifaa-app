@@ -12,7 +12,9 @@ One entry per work session, newest first. Done / Next / Blocked.
 - Back-office web page for the five roles (B1 to B7) at `/backoffice/`.
 - Tests: 82 on the API, 5 on the emulator (sign-up, minor, check-in, distress, dosage). Android lint reports no error.
 
-**Checked by hand on the emulator**: every screen in French, the main ones in Arabic and in dark mode, the largest text size, the app without a network, the lock, the export to a file, the withdrawal of a consent.
+**Checked by hand on the emulator**: most screens in French, the main ones in Arabic and in dark mode, the largest text size, the app without a network, the lock, the JSON export to a file, the withdrawal of a consent.
+
+**Not looked at yet**: the list of past conversations, the end of the survey, the CSV export, and the health and quiz pages in Arabic.
 
 **Next**
 - Each member reads one part and explains it to the others: `db/`, `api/`, `mobile/`.
