@@ -50,6 +50,8 @@ public class MainActivity extends BaseActivity {
             int keyboard = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
             ui.nav.setVisibility(keyboard > 0 ? View.GONE : View.VISIBLE);
             ui.screen.setPadding(0, 0, 0, keyboard);
+            ui.statusBar.getLayoutParams().height = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+            ui.statusBar.requestLayout();
             return insets;
         });
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -73,6 +75,11 @@ public class MainActivity extends BaseActivity {
     protected void onNewIntent(@NonNull Intent intent) {
         super.onNewIntent(intent);
         openTab(intent.getIntExtra(TAB, R.id.nav_home));
+    }
+
+    /** Pages scroll behind the clock and the battery: this band keeps them readable. */
+    public void coverStatusBar(boolean cover) {
+        ui.statusBar.setVisibility(cover ? View.VISIBLE : View.INVISIBLE);
     }
 
     public void openTab(int tab) {

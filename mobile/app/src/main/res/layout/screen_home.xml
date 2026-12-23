@@ -60,7 +60,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="72dp"
                     android:accessibilityHeading="true"
-                    android:textSize="46sp" />
+                    android:textSize="46sp"
+                    app:lineHeight="58sp" />
                 <LinearLayout
                     android:id="@+id/ask"
                     android:layout_width="match_parent"
@@ -123,6 +124,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/chart_label"
+                style="@style/Text.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/health_chart"
+                android:visibility="gone" />
 
             <tn.chifaa.app.view.StemChartView
                 android:id="@+id/chart"

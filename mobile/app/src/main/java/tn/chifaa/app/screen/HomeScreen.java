@@ -26,6 +26,9 @@ public class HomeScreen extends Screen {
         ui = ScreenHomeBinding.bind(view);
         BaseActivity.avoidBars(ui.content, true, false);
         ui.rose.setPetals(5);
+        // At the top of the page the pink header fills the status bar.
+        main().coverStatusBar(false);
+        view.setOnScrollChangeListener((v, x, y, oldX, oldY) -> main().coverStatusBar(y > 0));
         ui.date.setText(Dates.today(requireContext()));
         ui.help.setOnClickListener(v -> main().openHelp());
         ui.ask.setOnClickListener(v -> main().openTab(R.id.nav_chat));
@@ -65,6 +68,12 @@ public class HomeScreen extends Screen {
         run(app().api.helpResources(), app().cache::saveHelp, (code, message) -> { });
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        main().coverStatusBar(true);
+    }
+
     private void greet(Models.Profile profile) {
         ui.hello.setText(profile == null || profile.displayName == null ? getString(R.string.hello)
                 : getString(R.string.hello_name, profile.displayName));
@@ -73,6 +82,7 @@ public class HomeScreen extends Screen {
     private void health() {
         run(app().api.checkins(), checkins -> {
             visible(ui.chart, !checkins.isEmpty());
+            visible(ui.chartLabel, !checkins.isEmpty());
             ui.chart.setCheckins(checkins);
             ui.healthText.setText(checkins.isEmpty() ? getString(R.string.health_never)
                     : getString(R.string.health_last, Dates.full(requireContext(), checkins.get(0).checkinDate)));
