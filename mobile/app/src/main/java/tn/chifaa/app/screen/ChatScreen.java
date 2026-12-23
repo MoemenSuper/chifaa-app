@@ -19,6 +19,7 @@ import tn.chifaa.app.databinding.ItemMessageDistressBinding;
 import tn.chifaa.app.databinding.ItemMessageReplyBinding;
 import tn.chifaa.app.databinding.ItemMessageUserBinding;
 import tn.chifaa.app.databinding.ScreenChatBinding;
+import tn.chifaa.app.view.TileDrawable;
 
 /** M5. Conversation with the companion. */
 public class ChatScreen extends Screen {
@@ -55,7 +56,9 @@ public class ChatScreen extends Screen {
         if (session == null) {
             session = state != null ? state.getString(SESSION) : argument(SESSION);
         }
+        visible(ui.flower, false);
         if (!messages.isEmpty()) {
+            visible(ui.flower, messages.size() == 1);
             return; // Back from a sheet: the conversation is still there.
         }
         if (session == null) {
@@ -114,6 +117,7 @@ public class ChatScreen extends Screen {
 
     private void add(Models.Message message) {
         messages.add(message);
+        visible(ui.flower, messages.size() == 1);
         adapter.notifyItemInserted(messages.size() - 1);
         // An answer longer than the screen is shown from its first line.
         ((LinearLayoutManager) ui.list.getLayoutManager()).scrollToPositionWithOffset(messages.size() - 1, 0);
@@ -181,11 +185,15 @@ public class ChatScreen extends Screen {
             }
             visible(row.link, message.contentId != null || "NO_MATCH".equals(message.kind));
             if (message.contentId != null) {
-                row.link.setText(message.contentTitle == null ? getString(R.string.chat_open_sheet)
+                TileDrawable.show(row.linkTiles, message.topicTag, message.contentId.hashCode(), 36);
+                row.linkText.setText(message.contentTitle == null ? getString(R.string.chat_open_sheet) : message.contentTitle);
+                row.link.setContentDescription(message.contentTitle == null ? null
                         : getString(R.string.chat_read_sheet, message.contentTitle));
                 row.link.setOnClickListener(v -> main().open(SheetScreen.of(message.contentId)));
             } else {
-                row.link.setText(R.string.chat_open_directory);
+                TileDrawable.show(row.linkTiles, "Rights and aid", 2, 36);
+                row.linkText.setText(R.string.chat_open_directory);
+                row.link.setContentDescription(null);
                 row.link.setOnClickListener(v -> main().openTab(R.id.nav_directory));
             }
             visible(row.rateLabel, !welcome);

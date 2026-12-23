@@ -2,6 +2,7 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:paddingTop="20dp">
@@ -31,17 +32,49 @@
             android:layout_marginTop="8dp"
             android:visibility="gone" />
 
-        <com.google.android.material.button.MaterialButton
+        <LinearLayout
             android:id="@+id/link"
-            style="@style/Button.Text"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="-12dp"
-            app:icon="@drawable/ic_forward"
-            app:iconGravity="textEnd"
-            android:gravity="start|center_vertical"
-            android:textAlignment="viewStart"
-            android:visibility="gone" />
+            android:layout_marginTop="16dp"
+            android:background="@drawable/panel_surface"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="72dp"
+            android:paddingEnd="16dp"
+            android:visibility="gone"
+            tools:ignore="RtlSymmetry">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/link_tiles"
+                style="@style/Tiles"
+                android:layout_width="72dp"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:minHeight="72dp"
+                app:shapeAppearance="@style/Shape.PetalStart" />
+
+            <TextView
+                android:id="@+id/link_text"
+                style="@style/Text.Label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:layout_weight="1"
+                android:textDirection="firstStrong" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_forward"
+                app:tint="@color/rose" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/rate_label"
@@ -49,7 +82,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/chat_rate"
-            android:layout_marginTop="4dp" />
+            android:layout_marginTop="16dp" />
 
         <tn.chifaa.app.view.PetalRating
             android:id="@+id/rating"
