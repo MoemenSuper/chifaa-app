@@ -168,7 +168,7 @@ public class Seed implements ApplicationRunner {
                             VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING org_id""")
                     .params(SERVICE_NAMES.get(type) + " " + SERVICE_PLACES.get(i % SERVICE_PLACES.size()) + " (fictif)",
                             SERVICE_TYPES.get(type), GOVERNORATES.get((i * 7) % GOVERNORATES.size()),
-                            "+216 00 100 %03d".formatted(i + 1), (i + 3) + ", rue de l'Exemple",
+                            "+216 00 100 %03d".formatted(i + 1), (i + 3) + ", rue de l’Exemple",
                             pick(List.of("Free", "Free", "Covered by CNAM", "Paid", "Unknown")),
                             today.minusDays(i % 6 == 5 ? 380 + i : 10 + random.nextInt(300)),
                             pick(List.of("Phone call", "Site visit", "Partner confirmation")))

@@ -52,6 +52,7 @@
             android:layout_height="wrap_content"
             android:text="@string/directory_call"
             android:layout_marginTop="24dp"
-            app:icon="@drawable/ic_phone" />
+            app:icon="@drawable/ic_phone"
+            app:iconGravity="textStart" />
     </LinearLayout>
 </ScrollView>
