@@ -61,7 +61,7 @@ cd mobile
 
 - **`Unable to establish loopback connection`** avec Gradle : Java n'arrive pas à créer son fichier temporaire. Dans le même terminal, avant la commande :
   ```powershell
-  $env:JAVA_TOOL_OPTIONS = "-Djdk.net.unixdomain.tmpdir=$env:USERPROFILE\.gradle"
+  $env:JAVA_TOOL_OPTIONS = "'-Djdk.net.unixdomain.tmpdir=$env:USERPROFILE\.gradle'"
   ```
 - **L'émulateur se ferme tout seul** : son rendu graphique logiciel est instable sur certains PC. Dans *Device Manager*, modifier l'appareil et choisir *Graphics : Hardware*.
 
