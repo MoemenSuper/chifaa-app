@@ -30,5 +30,6 @@
         android:id="@+id/consent_button"
         style="@style/Button.Text"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="-12dp" />
 </LinearLayout>

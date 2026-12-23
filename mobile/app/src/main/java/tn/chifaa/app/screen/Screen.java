@@ -57,7 +57,12 @@ public abstract class Screen extends Fragment {
     }
 
     protected void say(@NonNull String message) {
-        Snackbar.make(requireActivity().findViewById(R.id.screen), message, Snackbar.LENGTH_LONG).show();
+        Snackbar bar = Snackbar.make(requireActivity().findViewById(R.id.screen), message, Snackbar.LENGTH_LONG);
+        View tabs = requireActivity().findViewById(R.id.nav);
+        if (tabs.isShown()) {
+            bar.setAnchorView(tabs);
+        }
+        bar.show();
     }
 
     protected <T> void run(Call<T> call, Consumer<T> onSuccess) {
