@@ -112,6 +112,11 @@ public final class Models {
         public String topic;
         public String language;
         public boolean isFictional;
+
+        /** The number that chooses the colours of its tiles: always the same for the same sheet. */
+        public int look() {
+            return contentId.hashCode();
+        }
     }
 
     public static class Sheet extends SheetSummary {
@@ -159,6 +164,7 @@ public final class Models {
         public String messageText;
         public boolean distressFlag;
         public String contentId;
+        public String topicTag;
         public Integer userFeedback;
 
         /** Filled in by the app for the display. */

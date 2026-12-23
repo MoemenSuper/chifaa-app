@@ -13,7 +13,9 @@ import tn.chifaa.app.ChifaaApp;
 import tn.chifaa.app.Dates;
 import tn.chifaa.app.MainActivity;
 import tn.chifaa.app.R;
+import tn.chifaa.app.databinding.ItemRowBinding;
 import tn.chifaa.app.databinding.ViewHeaderBinding;
+import tn.chifaa.app.view.TileDrawable;
 
 /** Common to every page shown inside {@link MainActivity}. */
 public abstract class Screen extends Fragment {
@@ -80,6 +82,12 @@ public abstract class Screen extends Fragment {
                 onError.failed(code, message);
             }
         });
+    }
+
+    /** A small picture in front of a line of a list. */
+    protected static void tiles(ItemRowBinding row, String topic, int look) {
+        TileDrawable.show(row.rowTiles, topic, look, 36);
+        visible(row.rowTiles, true);
     }
 
     protected static void visible(View view, boolean visible) {
