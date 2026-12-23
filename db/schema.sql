@@ -55,6 +55,10 @@ CREATE TABLE kb_items (
            OR (review_date IS NOT NULL AND expiry_date IS NOT NULL AND clinical_reviewer IS NOT NULL))
 );
 
+-- What the app may show. Library, search and companion all read this view, so the rule is written once.
+CREATE VIEW visible_kb_items AS
+    SELECT * FROM kb_items WHERE approval_status = 'Clinically approved' AND expiry_date >= CURRENT_DATE;
+
 CREATE TABLE organisations (
     org_id              VARCHAR(7)   PRIMARY KEY DEFAULT 'ORG-' || lpad(nextval('org_seq')::text, 3, '0')
                                      CHECK (org_id ~ '^ORG-[0-9]{3}$'),
