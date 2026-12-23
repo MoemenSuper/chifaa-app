@@ -51,7 +51,7 @@
         { "text": "J’ai accepté d’utiliser l’application. Ai-je accepté l’enquête ?", "choices": ["Oui, tout va ensemble", "Non, chaque accord est séparé", "Seulement si j’ai un compte"], "correct": 1, "explanation": "Un accord ne vaut que pour ce qui est écrit dessus." },
         { "text": "Puis-je retirer mon accord ?", "choices": ["Non, c’est définitif", "Oui, avec une justification", "Oui, quand je veux"], "correct": 2, "explanation": "Aucune raison à donner. Le retrait se fait dans « Mes données »." },
         { "text": "Où est rangé mon numéro de téléphone ?", "choices": ["À part, et chiffré", "Avec mes messages", "Dans mon profil"], "correct": 0, "explanation": "Le reste de vos données porte seulement un identifiant sans nom." },
-        { "text": "Puis-je obtenir une copie de mes données ?", "choices": ["Oui, dans un fichier", "Non", "Seulement en payant"], "correct": 0, "explanation": "Le bouton « Exporter » crée un fichier avec tout ce que l’application sait de vous." }
+        { "text": "Puis-je obtenir une copie de mes données ?", "choices": ["Oui, dans un fichier", "Non", "Seulement en payant"], "correct": 0, "explanation": "« Garder une copie », dans « Mes données », crée un fichier avec tout ce que l’application sait de vous." }
       ]
     },
     "ar": {
@@ -61,7 +61,7 @@
         { "text": "وافقت على استعمال التطبيق. هل وافقت على الاستبيان؟", "choices": ["نعم، كل شيء معا", "لا، كل موافقة منفصلة", "فقط إذا كان لدي حساب"], "correct": 1, "explanation": "الموافقة لا تشمل إلا ما هو مكتوب فيها." },
         { "text": "هل يمكنني سحب موافقتي؟", "choices": ["لا، هي نهائية", "نعم، مع تبرير", "نعم، متى أردت"], "correct": 2, "explanation": "لا حاجة إلى أي سبب. يتم السحب في قسم «بياناتي»." },
         { "text": "أين يُحفظ رقم هاتفي؟", "choices": ["في مكان منفصل ومشفّر", "مع رسائلي", "في ملفي الشخصي"], "correct": 0, "explanation": "بقية بياناتك تحمل معرّفا فقط دون اسم." },
-        { "text": "هل يمكنني الحصول على نسخة من بياناتي؟", "choices": ["نعم، في ملف", "لا", "فقط بمقابل مالي"], "correct": 0, "explanation": "زر «تصدير» ينشئ ملفا فيه كل ما يعرفه التطبيق عنك." }
+        { "text": "هل يمكنني الحصول على نسخة من بياناتي؟", "choices": ["نعم، في ملف", "لا", "فقط بمقابل مالي"], "correct": 0, "explanation": "«الاحتفاظ بنسخة» في «بياناتي» ينشئ ملفا فيه كل ما يعرفه التطبيق عنك." }
       ]
     }
   }
