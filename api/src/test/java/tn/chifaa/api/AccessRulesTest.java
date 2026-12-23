@@ -1,6 +1,10 @@
 package tn.chifaa.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.startsWith;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.List;
 import java.util.Map;
@@ -11,6 +15,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 import tn.chifaa.api.security.Access;
 import tn.chifaa.api.security.AccessInterceptor;
@@ -43,6 +48,15 @@ class AccessRulesTest extends ApiTest {
         });
         assertThat(open).containsExactlyInAnyOrder("/auth/code", "/auth/verify", "/auth/register", "/help-resources",
                 "/organisations", "/staff/login", "/staff/login/code");
+    }
+
+    /** Even if a script were slipped into a text, the browser would refuse to run it. */
+    @Test
+    void theBackOfficeOnlyRunsItsOwnScripts() throws Exception {
+        http.perform(MockMvcRequestBuilders.get("/backoffice/")).andExpect(status().isOk())
+                .andExpect(forwardedUrl("/backoffice/index.html"))
+                .andExpect(header().string("Content-Security-Policy", startsWith("default-src 'self'")));
+        http.perform(MockMvcRequestBuilders.get("/backoffice/app.js")).andExpect(status().isOk());
     }
 
     /** Section 2 of the spec: each role sees only what it needs. */

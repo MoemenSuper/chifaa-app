@@ -109,7 +109,7 @@ public class DataStewardController {
             throw ApiException.conflict("not_a_deletion", "This request does not ask for a deletion");
         }
         log.write(staff, "Delete", "users", id, "Support");
-        db.sql("UPDATE data_requests SET closed_at = CURRENT_DATE, handled_by = ?, outcome = 'Account deleted' WHERE request_id = ?")
+        db.sql("UPDATE data_requests SET closed_at = CURRENT_DATE, handled_by = ?, outcome = 'Compte supprimé' WHERE request_id = ?")
                 .params(staff.id(), id).update();
         db.sql("DELETE FROM users WHERE user_pid = ?").param(request.userPid()).update();
     }

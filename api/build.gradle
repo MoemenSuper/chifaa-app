@@ -23,7 +23,11 @@ dependencies {
 }
 
 // The schema has one home, db/schema.sql. It is copied into the build so the seed and the tests can load it.
-processResources { from('../db') { into 'db' } }
+processResources {
+    from('../db') { into 'db' }
+    // The back-office uses the same fonts as the app.
+    from('../mobile/app/src/main/res/font') { into 'static/backoffice/fonts' }
+}
 
 compileJava { options.compilerArgs << '-parameters' }
 bootRun { jvmArgs '-Xmx256m' }

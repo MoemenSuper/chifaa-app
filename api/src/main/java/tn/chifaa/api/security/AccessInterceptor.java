@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import tn.chifaa.api.ApiException;
 
@@ -30,11 +31,22 @@ public class AccessInterceptor implements HandlerInterceptor, WebMvcConfigurer {
         registry.addInterceptor(this);
     }
 
+    /** The web server only looks for index.html at the root, so the back-office address is declared here. */
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addRedirectViewController("/backoffice", "/backoffice/");
+        registry.addViewController("/backoffice/").setViewName("forward:/backoffice/index.html");
+    }
+
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("X-Frame-Options", "DENY");
         if (!(handler instanceof HandlerMethod method) || !isOurs(method)) {
+            // The back-office page loads nothing from elsewhere, so a script slipped into a text cannot run.
+            if (request.getRequestURI().startsWith("/backoffice")) {
+                response.setHeader("Content-Security-Policy", "default-src 'self'; base-uri 'none'; frame-ancestors 'none'");
+            }
             return true; // static files, API documentation, error page
         }
         if (method.hasMethodAnnotation(Access.Public.class)) {
