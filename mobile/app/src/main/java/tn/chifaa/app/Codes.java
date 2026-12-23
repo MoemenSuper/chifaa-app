@@ -6,6 +6,7 @@ import android.widget.ArrayAdapter;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+import com.google.android.material.textfield.TextInputLayout;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -69,7 +70,11 @@ public enum Codes {
         menu.setAdapter(new ArrayAdapter<>(context, android.R.layout.simple_list_item_1, labels(context)));
         menu.setTag(selected);
         menu.setText(selected == null ? "" : label(context, selected), false);
-        menu.setOnItemClickListener((parent, view, position, id) -> menu.setTag(codes(context).get(position)));
+        menu.setOnItemClickListener((parent, view, position, id) -> {
+            menu.setTag(codes(context).get(position));
+            // An answer was missing and is now given: the message under the field goes away.
+            ((TextInputLayout) menu.getParent().getParent()).setError(null);
+        });
     }
 
     public static String chosen(MaterialAutoCompleteTextView menu) {

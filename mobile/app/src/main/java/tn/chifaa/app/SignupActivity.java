@@ -50,6 +50,12 @@ public class SignupActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (AppCompatDelegate.getApplicationLocales().isEmpty()) {
+            // First start: Arabic if the phone is in Arabic, French for every other language.
+            // Set explicitly so that dates, digits and the screen reader follow the texts.
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(
+                    Dates.locale(this).getLanguage().equals("ar") ? "ar-TN" : "fr"));
+        }
         ui = ActivitySignupBinding.inflate(getLayoutInflater());
         setContentView(ui.getRoot());
         avoidBars(ui.getRoot(), true, true);
