@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Chifaa" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/rose</item>
+        <item name="colorOnPrimary">@color/on_rose</item>
+        <item name="colorPrimaryContainer">@color/blush</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/ink_soft</item>
+        <item name="colorSecondaryContainer">@color/blush</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/blush</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_soft</item>
+        <item name="colorOutline">@color/petal_deep</item>
+        <item name="colorOutlineVariant">@color/line</item>
+        <item name="colorSurfaceInverse">@color/wine</item>
+        <item name="colorOnSurfaceInverse">@color/on_wine</item>
+        <item name="colorPrimaryInverse">@color/petal</item>
+        <item name="colorControlNormal">@color/ink</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_soft</item>
+        <item name="android:textColorHint">@color/ink_soft</item>
+        <item name="fontFamily">@font/readex_regular</item>
+        <item name="android:fontFamily">@font/readex_regular</item>
+        <item name="materialButtonStyle">@style/Button.Primary</item>
+        <item name="textInputStyle">@style/Field</item>
+        <item name="chipStyle">@style/Chip.Choice</item>
+        <item name="materialSwitchStyle">@style/Widget.Material3.CompoundButton.MaterialSwitch</item>
+        <item name="materialAlertDialogTheme">@style/Dialog</item>
+        <item name="snackbarTextViewStyle">@style/SnackbarText</item>
+    </style>
+
+    <style name="Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/DialogTitle</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Shape.Petal</item>
+    </style>
+    <style name="DialogTitle" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/Text.Heading</item>
+    </style>
+    <style name="SnackbarText" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:maxLines">4</item>
+    </style>
+
+    <!-- Titles are handwritten, text is made to be read. -->
+    <style name="Text" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+    <style name="Text.Display">
+        <item name="android:fontFamily">@font/ruqaa_bold</item>
+        <item name="fontFamily">@font/ruqaa_bold</item>
+        <item name="android:textSize">40sp</item>
+    </style>
+    <style name="Text.Title">
+        <item name="android:fontFamily">@font/ruqaa_bold</item>
+        <item name="fontFamily">@font/ruqaa_bold</item>
+        <item name="android:textSize">30sp</item>
+    </style>
+    <style name="Text.Heading">
+        <item name="android:fontFamily">@font/ruqaa_bold</item>
+        <item name="fontFamily">@font/ruqaa_bold</item>
+        <item name="android:textSize">23sp</item>
+    </style>
+    <style name="Text.Body">
+        <item name="android:textSize">17sp</item>
+        <item name="android:lineSpacingMultiplier">1.3</item>
+    </style>
+    <style name="Text.Label">
+        <item name="android:fontFamily">@font/readex_semibold</item>
+        <item name="fontFamily">@font/readex_semibold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Text.Small">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/ink_soft</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <style name="Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/readex_semibold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:paddingStart">28dp</item>
+        <item name="android:paddingEnd">28dp</item>
+        <item name="shapeAppearance">@style/Shape.Petal</item>
+    </style>
+    <style name="Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/readex_semibold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="strokeColor">@color/ink</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="shapeAppearance">@style/Shape.Petal</item>
+    </style>
+    <style name="Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/readex_semibold</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/rose</item>
+    </style>
+    <style name="Button.Icon" parent="Widget.AppCompat.ImageButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">@color/ink</item>
+    </style>
+
+    <style name="Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxBackgroundMode">outline</item>
+        <item name="boxStrokeColor">@color/rose</item>
+        <item name="hintTextColor">@color/ink_soft</item>
+        <item name="boxCornerRadiusTopStart">20dp</item>
+        <item name="boxCornerRadiusBottomEnd">20dp</item>
+        <item name="boxCornerRadiusTopEnd">6dp</item>
+        <item name="boxCornerRadiusBottomStart">6dp</item>
+    </style>
+    <style name="Field.Menu" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxStrokeColor">@color/rose</item>
+        <item name="hintTextColor">@color/ink_soft</item>
+        <item name="boxCornerRadiusTopStart">20dp</item>
+        <item name="boxCornerRadiusBottomEnd">20dp</item>
+        <item name="boxCornerRadiusTopEnd">6dp</item>
+        <item name="boxCornerRadiusBottomStart">6dp</item>
+    </style>
+
+    <style name="Chip.Choice" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipMinTouchTargetSize">48dp</item>
+        <item name="chipBackgroundColor">@color/chip_background</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1.5dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textAppearance">@style/Text.Label</item>
+        <item name="chipStartPadding">8dp</item>
+        <item name="chipEndPadding">8dp</item>
+        <item name="shapeAppearance">@style/Shape.Petal</item>
+    </style>
+
+    <style name="NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/blush</item>
+    </style>
+
+    <!-- One tappable line of a list. -->
+    <style name="Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+    <style name="Line">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:background">@color/line</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <declare-styleable name="RoseView">
+        <!-- Number of coloured petals, from 0 to 5. -->
+        <attr name="petals" format="integer" />
+    </declare-styleable>
+</resources>

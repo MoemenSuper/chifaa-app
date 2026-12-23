@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two opposite corners are round, like a petal. Mirrored for Arabic. -->
+<resources>
+    <style name="Shape.Petal" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">28dp</item>
+        <item name="cornerSizeTopLeft">8dp</item>
+        <item name="cornerSizeBottomRight">8dp</item>
+    </style>
+    <style name="Shape.PetalLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">44dp</item>
+        <item name="cornerSizeBottomLeft">44dp</item>
+        <item name="cornerSizeTopLeft">12dp</item>
+        <item name="cornerSizeBottomRight">12dp</item>
+    </style>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same names, for reading at night. -->
+<resources>
+    <color name="paper">#210A15</color>
+    <color name="surface">#2F1220</color>
+    <color name="blush">#451B2F</color>
+    <color name="petal">#6E2A48</color>
+    <color name="petal_deep">#D9688C</color>
+    <color name="rose">#F58CAA</color>
+    <color name="on_rose">#3A0A20</color>
+    <color name="ink">#FCE4E8</color>
+    <color name="ink_soft">#DDA9B9</color>
+    <color name="line">#5C2A40</color>
+    <color name="leaf">#B9C98D</color>
+    <color name="wine">#5A1838</color>
+    <color name="on_wine">#FFEFF1</color>
+    <color name="pollen">#E3AB4F</color>
+    <color name="heart">#F9C6D2</color>
+</resources>
