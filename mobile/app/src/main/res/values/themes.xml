@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.Chifaa" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/rose</item>
         <item name="colorOnPrimary">@color/on_rose</item>
@@ -57,30 +57,40 @@
         <item name="android:fontFamily">@font/ruqaa_bold</item>
         <item name="fontFamily">@font/ruqaa_bold</item>
         <item name="android:textSize">40sp</item>
+        <item name="lineHeight">52sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">52sp</item>
     </style>
     <style name="Text.Title">
         <item name="android:fontFamily">@font/ruqaa_bold</item>
         <item name="fontFamily">@font/ruqaa_bold</item>
         <item name="android:textSize">30sp</item>
+        <item name="lineHeight">40sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">40sp</item>
     </style>
     <style name="Text.Heading">
         <item name="android:fontFamily">@font/ruqaa_bold</item>
         <item name="fontFamily">@font/ruqaa_bold</item>
         <item name="android:textSize">23sp</item>
+        <item name="lineHeight">31sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">31sp</item>
     </style>
     <style name="Text.Body">
         <item name="android:textSize">17sp</item>
-        <item name="android:lineSpacingMultiplier">1.3</item>
+        <item name="lineHeight">27sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">27sp</item>
     </style>
     <style name="Text.Label">
         <item name="android:fontFamily">@font/readex_semibold</item>
         <item name="fontFamily">@font/readex_semibold</item>
         <item name="android:textSize">16sp</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">24sp</item>
     </style>
     <style name="Text.Small">
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/ink_soft</item>
-        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="lineHeight">22sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">22sp</item>
     </style>
 
     <style name="Button.Primary" parent="Widget.Material3.Button">
@@ -103,6 +113,8 @@
         <item name="shapeAppearance">@style/Shape.Petal</item>
     </style>
     <style name="Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">@font/readex_semibold</item>

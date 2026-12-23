@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipChildren="false"
     android:fillViewport="true">
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
@@ -11,7 +13,7 @@
             android:layout_width="380dp"
             android:layout_height="380dp"
             android:layout_gravity="top|end"
-            android:layout_marginTop="-70dp"
+            android:layout_marginTop="-104dp"
             android:layout_marginEnd="-150dp" />
 
         <LinearLayout
@@ -35,11 +37,12 @@
                 style="@style/Text.Display"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="84dp"
+                android:layout_marginTop="64dp"
                 android:importantForAccessibility="no"
                 android:text="@string/wordmark"
                 android:textColor="@color/rose"
-                android:textSize="84sp" />
+                android:textSize="84sp"
+                app:lineHeight="120sp" />
 
             <TextView
                 style="@style/Text.Title"
