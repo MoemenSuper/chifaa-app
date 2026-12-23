@@ -40,6 +40,8 @@ public class MainActivity extends BaseActivity {
         }
         ui = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(ui.getRoot());
+        // The open tab is printed in two colours: no single tint over it.
+        ui.nav.setItemIconTintList(null);
         ui.nav.setOnItemSelectedListener(item -> {
             showTab(item.getItemId());
             return true;

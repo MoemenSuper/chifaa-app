@@ -30,7 +30,8 @@
         android:layout_height="wrap_content"
         android:background="@color/surface"
         app:itemActiveIndicatorStyle="@style/NavIndicator"
-        app:itemIconTint="@color/nav"
+        app:itemTextAppearanceActive="@style/NavText.Open"
+        app:itemTextAppearanceInactive="@style/NavText"
         app:itemTextColor="@color/nav"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/main" />
