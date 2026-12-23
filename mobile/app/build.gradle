@@ -1,0 +1,53 @@
+plugins { id 'com.android.application' }
+
+// Address of the API. 10.0.2.2 is "this computer" seen from the emulator.
+// For a real phone: ./gradlew installDebug -PapiUrl=http://192.168.x.x:8000/
+def apiUrl = project.findProperty('apiUrl')
+
+android {
+    namespace = 'tn.chifaa.app'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'tn.chifaa.app'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = '1.0'
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildTypes {
+        debug { buildConfigField 'String', 'API_URL', "\"${apiUrl ?: 'http://10.0.2.2:8000/'}\"" }
+        release {
+            minifyEnabled = false
+            buildConfigField 'String', 'API_URL', "\"${apiUrl ?: 'https://api.chifaa.example/'}\""
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures { viewBinding = true; buildConfig = true }
+    androidResources { localeFilters += ['fr', 'ar'] }
+    lint {
+        // A French text without its Arabic translation (or written directly in a layout) breaks the build.
+        error += ['MissingTranslation', 'HardcodedText', 'ContentDescription', 'RtlHardcoded']
+        disable += ['GradleDependency', 'AndroidGradlePluginVersion', 'NewerVersionAvailable']
+    }
+    testOptions { animationsDisabled = true }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.fragment:fragment:1.8.9'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.12.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.12.0'
+
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.7.0'
+}
