@@ -17,3 +17,7 @@ Démarrage du projet : aucune ligne de code pour l'instant.
 ## Installation
 
 À venir, une fois la stack technique choisie.
+
+## Licence
+
+[AGPL-3.0](LICENSE). Le cahier des charges (`docs/spec/`) appartient à ses auteurs et n'est pas couvert par cette licence.
