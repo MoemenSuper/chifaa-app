@@ -100,7 +100,8 @@ public class RoseView extends View {
         float r = Math.min(w, h) / 2f;
         petal = Petals.petal(r * 0.97f, WIDTH);
         veins = Petals.veins(r * 0.97f, WIDTH);
-        outline.setStrokeWidth(Math.max(r * 0.02f, 2f));
+        // Thin on a small flower, and never heavier than the writing on a large one.
+        outline.setStrokeWidth(Math.max(Math.min(r * 0.02f, 1.5f * getResources().getDisplayMetrics().density), 2f));
         vein.setStrokeWidth(Math.max(r * 0.008f, 1f));
     }
 

@@ -94,6 +94,8 @@ public class SignupActivity extends BaseActivity {
         ui.progress.setText(progress ? getString(R.string.step_progress, step.petals + 1) : "");
         if (progress) {
             ui.rose.setPetals(step.petals);
+            // The last page is a long form: the flower moves down to leave it the room.
+            ui.rose.setTranslationY(step == Step.PROFILE ? getResources().getDimension(R.dimen.signup_rose) * 0.7f : 0);
         }
         switch (step) {
             case WELCOME -> welcome();
