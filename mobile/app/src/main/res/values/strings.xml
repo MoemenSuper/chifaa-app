@@ -35,7 +35,6 @@
 
     <!-- Sign-up -->
     <string name="app_name">Chifaa</string>
-    <string name="wordmark" translatable="false">شفاء</string>
     <string name="welcome_title">Chifaa, une compagne de route</string>
     <string name="welcome_text">Des réponses claires, des services près de chez vous et un espace à vous. En français, en arabe et en tunisien.</string>
     <string name="welcome_limits">Chifaa ne pose aucun diagnostic et ne donne aucune dose. Pour votre santé, seule votre équipe soignante peut décider avec vous.</string>
