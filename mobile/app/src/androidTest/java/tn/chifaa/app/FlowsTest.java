@@ -1,5 +1,6 @@
 package tn.chifaa.app;
 
+import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
@@ -16,6 +17,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertTrue;
 
 import android.view.View;
@@ -153,6 +155,8 @@ public class FlowsTest {
         registration.preferredLanguage = "French";
         app.session.open(app.api.register(registration).execute().body().token);
         scenario = ActivityScenario.launch(MainActivity.class);
+        // The suggested sheet arrives last. After it, nothing on the home page moves any more.
+        see(withId(R.id.read));
     }
 
     private String first(int array) {
@@ -178,7 +182,8 @@ public class FlowsTest {
 
     private void choose(int menu, String label) {
         see(withId(menu)).perform(scrollTo(), click());
-        onView(withText(label)).inRoot(isPlatformPopup()).perform(click());
+        // onData scrolls inside the menu: with the keyboard still open, only the first lines fit.
+        onData(is(label)).inRoot(isPlatformPopup()).perform(click());
     }
 
     /** Waits for the network: Espresso only waits for the screen. */
