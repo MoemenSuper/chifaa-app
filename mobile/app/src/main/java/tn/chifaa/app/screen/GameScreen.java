@@ -117,7 +117,7 @@ public class GameScreen extends Screen {
             row.checkinDay.setText(correction.question);
             String verdict = correction.right ? getString(R.string.game_right)
                     : getString(R.string.game_wrong, correction.chosen, correction.correct);
-            row.checkinEffects.setText(verdict + "\n" + correction.explanation);
+            row.checkinEffects.setText(getString(R.string.two_lines, verdict, correction.explanation));
         }
         next(R.string.game_finish, () -> getParentFragmentManager().popBackStack());
     }

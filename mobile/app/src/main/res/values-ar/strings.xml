@@ -14,6 +14,7 @@
     <string name="loading">لحظة من فضلك…</string>
     <string name="list_separator">"، "</string>
     <string name="label_value">%1$s: %2$s</string>
+    <string name="two_lines">%1$s\n%2$s</string>
     <string name="two_parts">%1$s · %2$s</string>
     <string name="saved">تم الحفظ.</string>
     <string name="offline_notice">لا يوجد اتصال. إليك ما اطلعت عليه سابقا.</string>
@@ -107,14 +108,12 @@
     <string name="chat_hint">اكتبي هنا</string>
     <string name="chat_send">إرسال</string>
     <string name="chat_history">المحادثات السابقة</string>
-    <string name="chat_new">محادثة جديدة</string>
     <string name="chat_empty_history">ستظهر محادثاتك هنا.</string>
     <string name="chat_read_sheet">قراءة البطاقة: %1$s</string>
     <string name="chat_open_sheet">قراءة البطاقة</string>
     <string name="chat_open_directory">البحث في الدليل</string>
     <string name="chat_rate">هل ساعدتك هذه الإجابة؟</string>
     <string name="chat_rate_value">تقييم %1$d من 5</string>
-    <string name="chat_you">أنت</string>
     <string name="chat_welcome">مرحبا. أنا برنامج ولست شخصا، لكن يمكنني أن أبحث معك. عمّ تريدين التحدث؟</string>
     <string name="chat_try_1">لا أنام جيدا هذه الأيام</string>
     <string name="chat_try_2">ما هي الوثائق المطلوبة للكنام؟</string>

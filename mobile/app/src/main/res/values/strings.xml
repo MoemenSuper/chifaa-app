@@ -14,6 +14,7 @@
     <string name="loading">Un instant…</string>
     <string name="list_separator">", "</string>
     <string name="label_value">%1$s : %2$s</string>
+    <string name="two_lines">%1$s\n%2$s</string>
     <string name="two_parts">%1$s · %2$s</string>
     <string name="saved">C’est enregistré.</string>
     <string name="offline_notice">Pas de connexion. Voici ce que vous avez déjà consulté.</string>
@@ -108,14 +109,12 @@
     <string name="chat_hint">Écrivez ici</string>
     <string name="chat_send">Envoyer</string>
     <string name="chat_history">Conversations passées</string>
-    <string name="chat_new">Nouvelle conversation</string>
     <string name="chat_empty_history">Vos conversations apparaîtront ici.</string>
     <string name="chat_read_sheet">Lire la fiche : %1$s</string>
     <string name="chat_open_sheet">Lire la fiche</string>
     <string name="chat_open_directory">Chercher dans l’annuaire</string>
     <string name="chat_rate">Cette réponse vous aide-t-elle ?</string>
     <string name="chat_rate_value">Note %1$d sur 5</string>
-    <string name="chat_you">Vous</string>
     <string name="chat_welcome">Bonjour. Je suis un programme, pas une personne, mais je peux chercher avec vous. De quoi voulez-vous parler ?</string>
     <string name="chat_try_1">Je dors mal en ce moment</string>
     <string name="chat_try_2">Quels papiers pour la CNAM ?</string>
