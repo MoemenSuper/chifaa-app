@@ -1,8 +1,8 @@
 {
   "status": "PLACEHOLDER. Section 7 of the spec: numbers come from the CHIFAA team, students must not invent any.",
   "resources": [
-    { "name_fr": "Équipe CHIFAA", "name_ar": "فريق شفاء", "detail_fr": "Numéro à fournir par l'équipe CHIFAA", "detail_ar": "الرقم يقدمه فريق شفاء", "phone": null },
-    { "name_fr": "Écoute psychologique", "name_ar": "الإنصات النفسي", "detail_fr": "Numéro à fournir par l'équipe CHIFAA", "detail_ar": "الرقم يقدمه فريق شفاء", "phone": null },
-    { "name_fr": "Urgences médicales", "name_ar": "الطوارئ الطبية", "detail_fr": "Numéro à fournir par l'équipe CHIFAA", "detail_ar": "الرقم يقدمه فريق شفاء", "phone": null }
+    { "name_fr": "Équipe CHIFAA", "name_ar": "فريق شفاء", "detail_fr": "Numéro à fournir par l’équipe CHIFAA", "detail_ar": "الرقم يقدمه فريق شفاء", "phone": null },
+    { "name_fr": "Écoute psychologique", "name_ar": "الإنصات النفسي", "detail_fr": "Numéro à fournir par l’équipe CHIFAA", "detail_ar": "الرقم يقدمه فريق شفاء", "phone": null },
+    { "name_fr": "Urgences médicales", "name_ar": "الطوارئ الطبية", "detail_fr": "Numéro à fournir par l’équipe CHIFAA", "detail_ar": "الرقم يقدمه فريق شفاء", "phone": null }
   ]
 }

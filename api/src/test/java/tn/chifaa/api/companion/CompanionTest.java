@@ -2,9 +2,11 @@ package tn.chifaa.api.companion;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -60,6 +62,23 @@ class CompanionTest {
             "شنوة نعمل للتعب,KB-0003", "ta3ba barcha,KB-0003"})
     void picksTheMostPreciseSheetInTheRightLanguage(String message, String expected) {
         assertThat(companion.answer(message, "French", library).content().contentId()).isEqualTo(expected);
+    }
+
+    /** The questions proposed on the first page of the conversation, against the real sheets. */
+    @ParameterizedTest
+    @CsvSource({"Je dors mal en ce moment,Mieux dormir pendant cette période", "Quels papiers pour la CNAM ?,Les papiers à garder",
+            "Comment en parler à mes enfants ?,En parler à ses enfants", "لا أنام جيدا هذه الأيام,نوم أفضل خلال هذه الفترة",
+            "ما هي الوثائق المطلوبة للكنام؟,الوثائق التي يجب حفظها", "كيف أتحدث مع أطفالي؟,الحديث مع الأطفال"})
+    void everySuggestedQuestionFindsItsSheet(String question, String expectedTitle) throws Exception {
+        List<Content> real = new ArrayList<>();
+        for (JsonNode sheet : new ObjectMapper().readTree(getClass().getResource("/seed/sheets.json"))) {
+            for (String language : List.of("French", "MSA", "Darija")) {
+                if (sheet.has(language)) {
+                    real.add(sheet("KB-0001", sheet.get("topic").asText(), language, sheet.get(language).get(0).asText()));
+                }
+            }
+        }
+        assertThat(companion.answer(question, "French", real).content().title()).isEqualTo(expectedTitle);
     }
 
     @Test

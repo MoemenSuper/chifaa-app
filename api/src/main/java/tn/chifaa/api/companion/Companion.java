@@ -31,7 +31,8 @@ public class Companion {
     private record KeywordFile(String status, List<Keyword> keywords) {
     }
 
-    private record Rules(List<String> medicalLimits, Map<String, List<String>> topics,
+    /** synonyms: a word people type -> the word used in the titles. */
+    private record Rules(List<String> medicalLimits, Map<String, String> synonyms, Map<String, List<String>> topics,
                          Map<Kind, Map<String, String>> replies) {
     }
 
@@ -77,12 +78,22 @@ public class Companion {
         if (rules.medicalLimits().stream().anyMatch(p -> Text.contains(text, Text.normalize(p)))) {
             return new Answer(Kind.MEDICAL_LIMIT, reply(Kind.MEDICAL_LIMIT, language), language, null, null, null, null);
         }
-        Content sheet = search(text, language, library);
+        Content sheet = search(withSynonyms(text), language, library);
         if (sheet == null) {
             return new Answer(Kind.NO_MATCH, reply(Kind.NO_MATCH, language), language, null, null, null, null);
         }
         return new Answer(Kind.ANSWER, reply(Kind.ANSWER, language) + "\n\n" + sheet.contentText(), language,
                 sheet.topic(), sheet, null, null);
+    }
+
+    private String withSynonyms(String text) {
+        StringBuilder longer = new StringBuilder(text);
+        rules.synonyms().forEach((typed, title) -> {
+            if (Text.contains(text, Text.normalize(typed))) {
+                longer.append(' ').append(Text.normalize(title));
+            }
+        });
+        return longer.toString();
     }
 
     private Content search(String text, String language, List<Content> library) {
@@ -99,7 +110,10 @@ public class Companion {
     /** A word of the title counts more than a word of the topic, so the most precise sheet wins. */
     private int score(String text, Content sheet) {
         List<String> titleWords = new ArrayList<>(List.of(Text.normalize(sheet.title()).split(" ")));
-        titleWords.removeIf(w -> w.length() < 4 || COMMON_WORDS.contains(w));
+        // "the children" in a title must also be found by "my children", so the Arabic article is removed.
+        titleWords.replaceAll(w -> w.startsWith("ال") && w.length() > 4 ? w.substring(2) : w);
+        // Short French words are articles; Arabic words are often three letters long.
+        titleWords.removeIf(w -> w.length() < (w.charAt(0) > 'ÿ' ? 3 : 4) || COMMON_WORDS.contains(w));
         int score = 3 * (int) titleWords.stream().filter(w -> Text.contains(text, w)).count();
         for (String word : rules.topics().getOrDefault(sheet.topic(), List.of())) {
             if (Text.contains(text, Text.normalize(word))) {

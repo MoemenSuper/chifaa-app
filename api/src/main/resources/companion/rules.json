@@ -6,6 +6,12 @@
     "قداش ناخذ", "قداش من حبة", "نوقف الدواء", "نوقف العلاج", "عندي كعبورة", "عندي سرطان", "زعمة خطير",
     "9adech nekhou", "9adech ne5ou", "jor3a", "nwa9ef edwe", "nwakef dwe", "3andi cancer", "3andi ka3boura", "5atir", "zaama khatir"
   ],
+  "synonyms": {
+    "dors": "dormir", "sommeil": "dormir", "insomnie": "dormir", "أنام": "نوم",
+    "أرق": "نوم", "نرقد": "ترقد", "norked": "ترقد", "cnam": "papiers",
+    "كنام": "وثائق", "psy": "psychologue", "enceinte": "fertilité", "faim": "appétit",
+    "أولادي": "أطفال", "صغاري": "صغار"
+  },
   "topics": {
     "Exams": ["examen", "mammographie", "biopsie", "echographie", "irm", "scanner", "analyse", "radio", "فحص", "تصوير", "تحليل", "خزعة", "ماموغرافي", "كشف", "ta7lil", "tahlil", "mammo", "fa7s"],
     "Treatments": ["traitement", "chimio", "radiotherapie", "chirurgie", "operation", "hormonotherapie", "seance", "علاج", "كيميائي", "أشعة", "جراحة", "عملية", "شيميو", "dwe", "3ilej", "3amaliya", "3amaleya"],
@@ -20,12 +26,12 @@
   },
   "replies": {
     "DISTRESS": {
-      "French": "Merci de me l'avoir dit. Ce que vous ressentez compte, et vous n'avez pas à le porter seule. Je ne suis pas une personne : parlez maintenant à quelqu'un de confiance ou à l'une des ressources ci-dessous. L'équipe a été prévenue.",
-      "MSA": "شكرا لأنك أخبرتني. ما تشعرين به مهم، ولست مضطرة إلى تحمّله وحدك. أنا لست إنسانا: تحدثي الآن مع شخص تثقين به أو مع إحدى الجهات أدناه. لقد تم إعلام الفريق.",
-      "Darija": "يعيشك اللي حكيتلي. اللي تحس بيه مهم، وموش لازم تهزّو وحدك. أنا مانيش إنسان: احكي توّا مع حد تثق فيه ولا مع واحد من اللي لوطة. الفريق وصلو الخبر."
+      "French": "Merci de me l’avoir dit. Ce que vous ressentez compte, et vous n’avez pas à le porter seule. Je suis un programme et personne ne lit ces messages en direct : parlez maintenant à quelqu’un de confiance ou à l’une des ressources ci-dessous. Un membre de l’équipe verra votre message plus tard.",
+      "MSA": "شكرا لأنك أخبرتني. ما تشعرين به مهم، ولست مضطرة إلى تحمّله وحدك. أنا برنامج ولا أحد يقرأ هذه الرسائل مباشرة: تحدثي الآن مع شخص تثقين به أو مع إحدى الجهات أدناه. سيطّلع أحد أعضاء الفريق على رسالتك لاحقا.",
+      "Darija": "يعيشك اللي حكيتلي. اللي تحس بيه مهم، وموش لازم تهزّو وحدك. أنا برنامج وما فمّا حتى حد يقرا في الميساجات توّا: احكي توّا مع حد تثق فيه ولا مع واحد من اللي لوطة. واحد من الفريق باش يشوف ميساجك من بعد."
     },
     "MEDICAL_LIMIT": {
-      "French": "Je ne peux ni poser un diagnostic, ni parler de doses ou de changement de traitement. Votre équipe soignante connaît votre dossier : c'est elle qui peut répondre. Je peux vous aider à préparer vos questions.",
+      "French": "Je ne peux ni poser un diagnostic, ni parler de doses ou de changement de traitement. Votre équipe soignante connaît votre dossier : c’est elle qui peut répondre. Je peux vous aider à préparer vos questions.",
       "MSA": "لا يمكنني تقديم تشخيص ولا الحديث عن الجرعات أو تغيير العلاج. فريقك الطبي يعرف ملفك وهو من يستطيع الإجابة. يمكنني مساعدتك على تحضير أسئلتك.",
       "Darija": "ما نجّمش نعطيك تشخيص ولا نحكي على الجرعات ولا تبديل الدواء. الفريق الطبي متاعك يعرف دوسيك وهو اللي ينجّم يجاوبك. نجّم نعاونك تحضّر أسئلتك."
     },
@@ -35,7 +41,7 @@
       "Darija": "هاو شنوّة فمّا في المكتبة:"
     },
     "NO_MATCH": {
-      "French": "Je n'ai pas trouvé de fiche validée sur ce sujet, et je préfère ne rien inventer. L'annuaire peut vous orienter vers une personne qui saura répondre.",
+      "French": "Je n’ai pas trouvé de fiche validée sur ce sujet, et je préfère ne rien inventer. L’annuaire peut vous orienter vers une personne qui saura répondre.",
       "MSA": "لم أجد بطاقة مصادقا عليها حول هذا الموضوع، وأفضّل ألا أخترع شيئا. يمكن للدليل أن يوجهك إلى من يستطيع الإجابة.",
       "Darija": "ما لقيتش بطاقة مثبّتة على الموضوع هذا، وما نحبّش نخترع. الدليل ينجّم يوصلك لحد يعرف يجاوبك."
     }

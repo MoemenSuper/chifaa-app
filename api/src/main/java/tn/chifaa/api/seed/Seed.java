@@ -55,9 +55,9 @@ public class Seed implements ApplicationRunner {
     private static final List<String> SOURCES = List.of("Family", "Peers", "Association", "Clinician", "Online", "CHIFAA");
     private static final List<String> SERVICE_TYPES = List.of("Oncology", "Psychological", "Legal", "Fertility",
             "Financial", "Peer support", "Prosthesis and wigs", "Transport", "CNAM assistance");
-    private static final List<String> SERVICE_NAMES = List.of("Centre d'oncologie", "Espace d'écoute", "Permanence juridique",
+    private static final List<String> SERVICE_NAMES = List.of("Centre d’oncologie", "Espace d’écoute", "Permanence juridique",
             "Consultation fertilité", "Fonds de solidarité", "Cercle de paroles", "Atelier prothèses et perruques",
-            "Navette vers l'hôpital", "Guichet d'aide CNAM");
+            "Navette vers l’hôpital", "Guichet d’aide CNAM");
     private static final List<String> SERVICE_PLACES = List.of("El Yasmine", "El Ward", "Ennour", "Ezzitouna", "El Bahr",
             "Errabii", "El Margoum", "Essafsaf");
     private static final List<String> ASKED = List.of("Comment gérer la fatigue ?", "Je dors mal en ce moment",
