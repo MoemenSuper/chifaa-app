@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:minHeight="88dp"
+        android:minHeight="112dp"
         android:paddingStart="12dp"
         android:paddingEnd="24dp">
 
@@ -34,8 +34,8 @@
 
         <tn.chifaa.app.view.RoseView
             android:id="@+id/rose"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
             app:petals="0" />
     </LinearLayout>
 

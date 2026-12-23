@@ -88,6 +88,7 @@ public class SignupActivity extends BaseActivity {
         Step step = state.path.element();
         ui.step.removeAllViews();
         ui.top.setVisibility(step == Step.WELCOME ? View.GONE : View.VISIBLE);
+        ui.getRoot().setBackgroundResource(step == Step.WELCOME ? R.color.petal : R.color.paper);
         boolean progress = step.petals >= 0 && !state.login;
         ui.rose.setVisibility(progress ? View.VISIBLE : View.GONE);
         ui.progress.setText(progress ? getString(R.string.step_progress, step.petals + 1) : "");
