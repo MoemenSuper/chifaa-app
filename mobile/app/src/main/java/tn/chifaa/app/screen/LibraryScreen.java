@@ -6,6 +6,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
 import java.util.ArrayList;
 import java.util.List;
 import tn.chifaa.app.BaseActivity;
@@ -14,10 +15,12 @@ import tn.chifaa.app.R;
 import tn.chifaa.app.data.Models;
 import tn.chifaa.app.databinding.ItemSheetBinding;
 import tn.chifaa.app.databinding.ScreenLibraryBinding;
+import tn.chifaa.app.view.TileDrawable;
 
 /** M4. Library. Without a network, only the sheets already read are listed. */
 public class LibraryScreen extends Screen {
     private static final long TYPING_PAUSE_MS = 350;
+    private static final float LARGE_TEXT = 1.25f;
 
     private ScreenLibraryBinding ui;
     private Rows<Models.SheetSummary> rows;
@@ -38,8 +41,12 @@ public class LibraryScreen extends Screen {
             ItemSheetBinding row = ItemSheetBinding.bind(line);
             row.sheetTopic.setText(Codes.TOPIC.label(requireContext(), sheet.topic));
             row.sheetTitle.setText(sheet.title);
+            TileDrawable.show(row.sheetTiles, sheet.topic, sheet.look(), 82);
             line.setOnClickListener(v -> main().open(SheetScreen.of(sheet.contentId)));
         });
+        // Two columns of tiles, or one when the text is large: a title cut in ten lines is no longer readable.
+        boolean largeText = getResources().getConfiguration().fontScale > LARGE_TEXT;
+        ui.list.setLayoutManager(new GridLayoutManager(requireContext(), largeText ? 1 : 2));
         ui.list.setAdapter(rows);
         if (language == null) {
             language = language().equals("ar") ? "MSA" : "French";
