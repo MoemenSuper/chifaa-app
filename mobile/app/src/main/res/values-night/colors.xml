@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Same names, for reading at night. -->
 <resources>
-    <color name="paper">#210A15</color>
-    <color name="surface">#2F1220</color>
-    <color name="blush">#451B2F</color>
-    <color name="petal">#6E2A48</color>
-    <color name="petal_deep">#D9688C</color>
-    <color name="rose">#F58CAA</color>
-    <color name="on_rose">#3A0A20</color>
-    <color name="ink">#FCE4E8</color>
-    <color name="ink_soft">#DDA9B9</color>
-    <color name="line">#5C2A40</color>
-    <color name="leaf">#B9C98D</color>
-    <color name="wine">#5A1838</color>
-    <color name="on_wine">#FFEFF1</color>
-    <color name="pollen">#E3AB4F</color>
-    <color name="heart">#F9C6D2</color>
+    <color name="paper">#1F0714</color>
+    <color name="surface">#30101F</color>
+    <color name="blush">#47162D</color>
+    <color name="petal">#6A2145</color>
+    <color name="petal_deep">#E36E95</color>
+    <color name="peach">#6B2B3A</color>
+    <color name="rose">#FF93B3</color>
+    <color name="on_rose">#3A0720</color>
+    <color name="ink">#FFE3EA</color>
+    <color name="ink_soft">#E3AEC0</color>
+    <color name="line">#5E2540</color>
+    <color name="leaf">#B7CA86</color>
+    <color name="wine">#5C1739</color>
+    <color name="on_wine">#FFEEF2</color>
+    <color name="pollen">#EDB04A</color>
+    <color name="overprint">#42FF6F9D</color>
+    <color name="pink">#C2316A</color>
+    <color name="vein">#40FFE3EA</color>
 </resources>

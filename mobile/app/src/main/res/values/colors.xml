@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The wild rose, from pale petal to deep wine. Every text/background pair used is at least 4.5:1. -->
 <resources>
-    <color name="paper">#FBEDEE</color>
-    <color name="surface">#FFF9F8</color>
-    <color name="blush">#F6D3DA</color>
-    <color name="petal">#F0AFC0</color>
-    <color name="petal_deep">#DE6F92</color>
-    <color name="rose">#B81E55</color>
+    <color name="paper">#FFF3F3</color>
+    <color name="surface">#FFFDFC</color>
+    <color name="blush">#FFDCE4</color>
+    <color name="petal">#FFA6C1</color>
+    <color name="petal_deep">#DB3873</color>
+    <color name="peach">#FFCBC6</color>
+    <color name="rose">#BE1452</color>
     <color name="on_rose">#FFFFFF</color>
-    <color name="ink">#470E29</color>
-    <color name="ink_soft">#7B3F57</color>
-    <color name="line">#E9BFC9</color>
-    <color name="leaf">#4C5B2C</color>
-    <color name="wine">#470E29</color>
-    <color name="on_wine">#FCE4E8</color>
-    <color name="pollen">#D9962B</color>
-    <color name="heart">#FFF1F0</color>
-    <color name="launcher">#B81E55</color>
+    <color name="ink">#430A28</color>
+    <color name="ink_soft">#7C3A57</color>
+    <color name="line">#F5C6D2</color>
+    <color name="leaf">#55642A</color>
+    <color name="wine">#4B0B2C</color>
+    <color name="on_wine">#FFE6EC</color>
+    <color name="pollen">#F6B73C</color>
+    <!-- Translucent, like printing ink: where two petals cross, the colour gets deeper. -->
+    <color name="overprint">#61E3175F</color>
+    <color name="pink">#F2598D</color>
+    <color name="vein">#8CFFFFFF</color>
+    <color name="launcher">#BE1452</color>
 </resources>

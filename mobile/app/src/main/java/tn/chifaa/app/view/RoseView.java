@@ -6,20 +6,24 @@ import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import tn.chifaa.app.R;
 
-/** The wild rose. Its five petals can be coloured one by one to show a progress from 0 to 5. */
+/** The wild rose, printed in translucent ink. Its five petals can be coloured one by one to show a progress from 0 to 5. */
 public class RoseView extends View {
     public static final int PETALS = 5;
 
-    private final Path petal = new Path();
+    private static final float WIDTH = 1.18f;
+    /** The flower leans a little: a rose is never perfectly straight. */
+    private static final float TILT = 8;
+
+    private Path petal = new Path();
+    private Path veins = new Path();
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint outline = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint vein = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pollen = new Paint(Paint.ANTI_ALIAS_FLAG);
     private float shown;
     private ValueAnimator animator;
@@ -29,6 +33,10 @@ public class RoseView extends View {
         TypedArray values = context.obtainStyledAttributes(attrs, R.styleable.RoseView);
         shown = values.getInt(R.styleable.RoseView_petals, PETALS);
         values.recycle();
+        fill.setColor(context.getColor(R.color.overprint));
+        vein.setStyle(Paint.Style.STROKE);
+        vein.setStrokeCap(Paint.Cap.ROUND);
+        vein.setColor(context.getColor(R.color.vein));
         outline.setStyle(Paint.Style.STROKE);
         outline.setColor(context.getColor(R.color.petal_deep));
         outline.setStrokeCap(Paint.Cap.ROUND);
@@ -90,49 +98,33 @@ public class RoseView extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldW, int oldH) {
         float r = Math.min(w, h) / 2f;
-        // One petal pointing up, with the small notch of a wild rose at its tip.
-        petal.reset();
-        petal.moveTo(0, -0.06f * r);
-        petal.cubicTo(-0.42f * r, -0.22f * r, -0.68f * r, -0.74f * r, -0.30f * r, -0.93f * r);
-        petal.cubicTo(-0.16f * r, -1.00f * r, -0.05f * r, -0.93f * r, 0, -0.83f * r);
-        petal.cubicTo(0.05f * r, -0.93f * r, 0.16f * r, -1.00f * r, 0.30f * r, -0.93f * r);
-        petal.cubicTo(0.68f * r, -0.74f * r, 0.42f * r, -0.22f * r, 0, -0.06f * r);
-        petal.close();
-        // White heart, pink edge: that is how the real flower looks.
-        fill.setShader(new RadialGradient(0, 0, Math.max(r, 1), new int[] {getContext().getColor(R.color.heart),
-                getContext().getColor(R.color.petal), getContext().getColor(R.color.petal_deep)},
-                new float[] {0.12f, 0.55f, 1f}, Shader.TileMode.CLAMP));
-        outline.setStrokeWidth(Math.max(r * 0.018f, 1.5f));
-        pollen.setStrokeWidth(Math.max(r * 0.014f, 1f));
+        petal = Petals.petal(r * 0.97f, WIDTH);
+        veins = Petals.veins(r * 0.97f, WIDTH);
+        outline.setStrokeWidth(Math.max(r * 0.02f, 2f));
+        vein.setStrokeWidth(Math.max(r * 0.008f, 1f));
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         float r = Math.min(getWidth(), getHeight()) / 2f;
         canvas.translate(getWidth() / 2f, getHeight() / 2f);
+        canvas.rotate(TILT);
         for (int i = 0; i < PETALS; i++) {
             float open = Math.max(0, Math.min(1, shown - i));
             canvas.save();
             canvas.rotate(i * 72f);
-            canvas.drawPath(petal, outline);
+            if (open < 1) {
+                canvas.drawPath(petal, outline);
+            }
             if (open > 0) {
                 canvas.scale(open, open);
                 canvas.drawPath(petal, fill);
-                canvas.drawPath(petal, outline);
+                canvas.drawPath(veins, vein);
             }
             canvas.restore();
         }
-        if (shown < 0.5f) {
-            return;
+        if (shown > 0.5f) {
+            Petals.stamens(canvas, 0, 0, r * 0.25f, pollen);
         }
-        for (int i = 0; i < 18; i++) {
-            double angle = Math.toRadians(i * 20);
-            float length = r * (i % 2 == 0 ? 0.25f : 0.19f);
-            float x = (float) Math.cos(angle) * length;
-            float y = (float) Math.sin(angle) * length;
-            canvas.drawLine(x * 0.3f, y * 0.3f, x, y, pollen);
-            canvas.drawCircle(x, y, r * 0.022f, pollen);
-        }
-        canvas.drawCircle(0, 0, r * 0.08f, pollen);
     }
 }
