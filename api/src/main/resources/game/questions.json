@@ -1,0 +1,68 @@
+{
+  "GM-01": {
+    "fr": {
+      "title": "Préparer un rendez-vous médical",
+      "lesson": "Un rendez-vous passe vite. Écrire ses questions la veille aide à ne rien oublier. Une personne de confiance peut écouter avec vous et prendre des notes. Si un mot n'est pas clair, vous avez le droit de demander une explication plus simple, autant de fois qu'il le faut. Pensez à apporter vos comptes rendus et la liste de ce que vous prenez.",
+      "questions": [
+        { "text": "Que faire la veille d'un rendez-vous ?", "choices": ["Compter sur sa mémoire", "Écrire ses questions", "Ne pas y penser"], "correct": 1, "explanation": "Avec l'émotion, on oublie facilement. Une liste écrite garde vos questions à votre place." },
+        { "text": "Peut-on venir accompagnée ?", "choices": ["Oui, une personne de confiance peut aider", "Non, jamais", "Seulement si le médecin l'exige"], "correct": 0, "explanation": "Deux personnes retiennent mieux qu'une. Vous choisissez qui vous accompagne." },
+        { "text": "Un mot du médecin n'est pas clair. Que faire ?", "choices": ["Faire semblant d'avoir compris", "Demander à un inconnu en ligne", "Demander de l'expliquer autrement"], "correct": 2, "explanation": "Comprendre est votre droit. Demander de répéter n'est jamais une gêne." },
+        { "text": "Que faut-il apporter ?", "choices": ["Rien du tout", "Ses comptes rendus et la liste de ses traitements", "Seulement sa carte d'identité"], "correct": 1, "explanation": "Ces papiers évitent de refaire des examens et font gagner du temps à tout le monde." }
+      ]
+    },
+    "ar": {
+      "title": "التحضير لموعد طبي",
+      "lesson": "يمر الموعد بسرعة. كتابة أسئلتك في اليوم السابق تساعدك على ألا تنسي شيئا. يمكن لشخص تثقين به أن يستمع معك ويدوّن الملاحظات. إذا كانت كلمة غير واضحة فمن حقك أن تطلبي شرحا أبسط كلما احتجت. لا تنسي إحضار تقاريرك وقائمة ما تتناولينه.",
+      "questions": [
+        { "text": "ماذا تفعلين في اليوم السابق للموعد؟", "choices": ["أعتمد على ذاكرتي", "أكتب أسئلتي", "لا أفكر في الأمر"], "correct": 1, "explanation": "مع التوتر ننسى بسهولة. القائمة المكتوبة تحفظ أسئلتك بدلا عنك." },
+        { "text": "هل يمكن أن يرافقك أحد؟", "choices": ["نعم، شخص تثقين به يمكنه المساعدة", "لا، أبدا", "فقط إذا طلب الطبيب ذلك"], "correct": 0, "explanation": "شخصان يتذكران أفضل من شخص واحد. أنت من تختارين من يرافقك." },
+        { "text": "قال الطبيب كلمة غير واضحة. ماذا تفعلين؟", "choices": ["أتظاهر بأنني فهمت", "أسأل شخصا مجهولا على الإنترنت", "أطلب شرحها بطريقة أخرى"], "correct": 2, "explanation": "الفهم حقك. طلب الإعادة ليس إزعاجا أبدا." },
+        { "text": "ماذا يجب أن تحضري معك؟", "choices": ["لا شيء", "تقاريري وقائمة علاجاتي", "بطاقة الهوية فقط"], "correct": 1, "explanation": "هذه الوثائق تجنبك إعادة الفحوص وتوفر الوقت للجميع." }
+      ]
+    }
+  },
+  "GM-02": {
+    "fr": {
+      "title": "Trier le vrai du faux en ligne",
+      "lesson": "Sur internet, tout le monde peut écrire. Trois questions aident à trier : qui parle, de quand date le texte, et qu'est-ce qu'on veut me vendre ? Une histoire personnelle est sincère, mais elle ne dit pas ce qui vous arrivera. En cas de doute, montrez l'article à votre équipe soignante.",
+      "questions": [
+        { "text": "Quelle est la première chose à vérifier ?", "choices": ["Le nombre de partages", "Qui a écrit le texte", "La beauté du site"], "correct": 1, "explanation": "Un auteur identifié et une institution connue valent mieux que des milliers de partages." },
+        { "text": "Un site promet un remède miracle à acheter. Que penser ?", "choices": ["Il faut se méfier", "C'est une bonne affaire", "C'est forcément prouvé"], "correct": 0, "explanation": "Une promesse de miracle avec un bouton d'achat est le signe le plus courant d'une arnaque." },
+        { "text": "Une femme raconte son parcours sur un forum. Cela veut dire que…", "choices": ["Il m'arrivera la même chose", "Elle ment", "C'est son histoire, pas la mienne"], "correct": 2, "explanation": "Chaque parcours est différent. Un témoignage peut soutenir, il ne prédit rien." },
+        { "text": "J'ai un doute sur un article. À qui le montrer ?", "choices": ["À mon équipe soignante", "Au vendeur du site", "À personne"], "correct": 0, "explanation": "Votre équipe connaît votre situation et peut dire si l'information vous concerne." }
+      ]
+    },
+    "ar": {
+      "title": "التمييز بين الصحيح والخاطئ على الإنترنت",
+      "lesson": "على الإنترنت يستطيع أي شخص أن يكتب. ثلاثة أسئلة تساعدك على التمييز: من يتكلم؟ ما تاريخ النص؟ وماذا يريدون أن يبيعوني؟ القصة الشخصية صادقة لكنها لا تخبرك بما سيحدث لك. عند الشك، أطلعي فريقك الطبي على المقال.",
+      "questions": [
+        { "text": "ما أول شيء يجب التحقق منه؟", "choices": ["عدد المشاركات", "من كتب النص", "جمال الموقع"], "correct": 1, "explanation": "كاتب معروف ومؤسسة معروفة أفضل من آلاف المشاركات." },
+        { "text": "موقع يعدك بعلاج معجزة للبيع. ما رأيك؟", "choices": ["يجب الحذر", "إنها صفقة جيدة", "هو مثبت بالتأكيد"], "correct": 0, "explanation": "الوعد بمعجزة مع زر للشراء هو أكثر علامات الاحتيال شيوعا." },
+        { "text": "امرأة تروي تجربتها في منتدى. هذا يعني أن…", "choices": ["الشيء نفسه سيحدث لي", "هي تكذب", "هذه قصتها وليست قصتي"], "correct": 2, "explanation": "كل مسار مختلف. الشهادة قد تساند لكنها لا تتنبأ بشيء." },
+        { "text": "لدي شك في مقال. لمن أريه؟", "choices": ["لفريقي الطبي", "لبائع الموقع", "لا أحد"], "correct": 0, "explanation": "فريقك يعرف حالتك ويستطيع أن يخبرك إن كانت المعلومة تخصك." }
+      ]
+    }
+  },
+  "GM-03": {
+    "fr": {
+      "title": "Mes données, mes droits",
+      "lesson": "Vos données vous appartiennent. Donner son accord pour une chose ne veut pas dire l'accepter pour tout : chaque accord est séparé. Vous pouvez le retirer quand vous voulez, sans vous justifier. Vous pouvez aussi demander une copie de vos données ou leur suppression. Dans CHIFAA, votre nom et votre numéro sont rangés à part, et chiffrés.",
+      "questions": [
+        { "text": "J'ai accepté d'utiliser l'application. Ai-je accepté l'enquête ?", "choices": ["Oui, tout va ensemble", "Non, chaque accord est séparé", "Seulement si j'ai un compte"], "correct": 1, "explanation": "Un accord ne vaut que pour ce qui est écrit dessus." },
+        { "text": "Puis-je retirer mon accord ?", "choices": ["Non, c'est définitif", "Oui, avec une justification", "Oui, quand je veux"], "correct": 2, "explanation": "Aucune raison à donner. Le retrait se fait dans « Mes données »." },
+        { "text": "Où est rangé mon numéro de téléphone ?", "choices": ["À part, et chiffré", "Avec mes messages", "Dans mon profil"], "correct": 0, "explanation": "Le reste de vos données porte seulement un identifiant sans nom." },
+        { "text": "Puis-je obtenir une copie de mes données ?", "choices": ["Oui, dans un fichier", "Non", "Seulement en payant"], "correct": 0, "explanation": "Le bouton « Exporter » crée un fichier avec tout ce que l'application sait de vous." }
+      ]
+    },
+    "ar": {
+      "title": "بياناتي وحقوقي",
+      "lesson": "بياناتك ملك لك. الموافقة على شيء واحد لا تعني الموافقة على كل شيء: كل موافقة منفصلة. يمكنك سحبها متى شئت دون تبرير. ويمكنك أيضا طلب نسخة من بياناتك أو حذفها. في شفاء، اسمك ورقمك محفوظان في مكان منفصل ومشفّر.",
+      "questions": [
+        { "text": "وافقت على استعمال التطبيق. هل وافقت على الاستبيان؟", "choices": ["نعم، كل شيء معا", "لا، كل موافقة منفصلة", "فقط إذا كان لدي حساب"], "correct": 1, "explanation": "الموافقة لا تشمل إلا ما هو مكتوب فيها." },
+        { "text": "هل يمكنني سحب موافقتي؟", "choices": ["لا، هي نهائية", "نعم، مع تبرير", "نعم، متى أردت"], "correct": 2, "explanation": "لا حاجة إلى أي سبب. يتم السحب في قسم «بياناتي»." },
+        { "text": "أين يُحفظ رقم هاتفي؟", "choices": ["في مكان منفصل ومشفّر", "مع رسائلي", "في ملفي الشخصي"], "correct": 0, "explanation": "بقية بياناتك تحمل معرّفا فقط دون اسم." },
+        { "text": "هل يمكنني الحصول على نسخة من بياناتي؟", "choices": ["نعم، في ملف", "لا", "فقط بمقابل مالي"], "correct": 0, "explanation": "زر «تصدير» ينشئ ملفا فيه كل ما يعرفه التطبيق عنك." }
+      ]
+    }
+  }
+}
