@@ -8,10 +8,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
 import tn.chifaa.app.BaseActivity;
-import tn.chifaa.app.Codes;
 import tn.chifaa.app.HelpActivity;
 import tn.chifaa.app.R;
 import tn.chifaa.app.data.Models;
@@ -173,9 +173,10 @@ public class ChatScreen extends Screen {
             if (welcome) {
                 for (int suggestion : new int[] {R.string.chat_try_1, R.string.chat_try_2, R.string.chat_try_3}) {
                     String text = getString(suggestion);
-                    com.google.android.material.chip.Chip chip = Codes.addChip(row.suggestions, text, text, false);
-                    chip.setCheckable(false);
-                    chip.setOnClickListener(v -> send(text));
+                    MaterialButton button = (MaterialButton) getLayoutInflater().inflate(R.layout.item_suggestion, row.suggestions, false);
+                    button.setText(text);
+                    button.setOnClickListener(v -> send(text));
+                    row.suggestions.addView(button);
                 }
             }
             visible(row.link, message.contentId != null || "NO_MATCH".equals(message.kind));
