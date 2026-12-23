@@ -1,0 +1,28 @@
+spring:
+  application.name: chifaa-api
+  config.import: "optional:file:../.env[.properties]"
+  datasource:
+    url: ${DATABASE_URL}
+    username: chifaa
+    password: ${POSTGRES_PASSWORD}
+    hikari.maximum-pool-size: 5
+  jackson:
+    # JSON fields keep the column names of the data catalogue.
+    property-naming-strategy: SNAKE_CASE
+    deserialization.fail-on-unknown-properties: true
+  mvc.problemdetails.enabled: false
+server:
+  port: 8000
+  error.include-message: never
+springdoc:
+  swagger-ui.path: /docs
+  api-docs.path: /openapi.json
+  default-produces-media-type: application/json
+chifaa:
+  jwt-secret: ${JWT_SECRET}
+  identity-key: ${IDENTITY_KEY}
+  phone-pepper: ${PHONE_PEPPER}
+  simulate-sms: ${SIMULATE_SMS:false}
+  demo-staff-password: ${DEMO_STAFF_PASSWORD:}
+  consent-version: v1.0
+  survey-wave: W1

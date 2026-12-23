@@ -1,0 +1,75 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.16'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'tn.chifaa'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // Only the password hashing part of Spring Security: our access rules live in AccessInterceptor.
+    implementation 'org.springframework.security:spring-security-crypto'
+    implementation 'com.auth0:java-jwt:4.6.2'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.17'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// The schema has one home, db/schema.sql. It is copied into the build so the seed and the tests can load it.
+processResources { from('../db') { into 'db' } }
+
+compileJava { options.compilerArgs << '-parameters' }
+bootRun { jvmArgs '-Xmx256m' }
+test {
+    useJUnitPlatform()
+    maxHeapSize = '384m'
+    testLogging { events 'failed'; exceptionFormat 'full' }
+}
+
+tasks.register('seed', JavaExec) {
+    group = 'chifaa'
+    description = 'Erases the local database and fills it with fictional data.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'tn.chifaa.api.ChifaaApi'
+    args '--seed', '--spring.main.web-application-type=none'
+    jvmArgs '-Xmx256m'
+}
+
+tasks.register('createEnv') {
+    group = 'chifaa'
+    description = 'Creates ../.env with random local secrets.'
+    doLast {
+        def file = file('../.env')
+        if (file.exists()) { println '.env already exists, nothing changed.'; return }
+        def random = new java.security.SecureRandom()
+        def secret = { int size ->
+            def bytes = new byte[size]
+            random.nextBytes(bytes)
+            Base64.urlEncoder.withoutPadding().encodeToString(bytes)
+        }
+        file.text = """# Local secrets. Never commit this file.
+POSTGRES_PASSWORD=${secret(18)}
+DATABASE_URL=jdbc:postgresql://127.0.0.1:5433/chifaa
+
+# Signs the login tokens.
+JWT_SECRET=${secret(48)}
+# Encrypts phone numbers and names (AES-256).
+IDENTITY_KEY=${secret(32)}
+# Mixed into the phone hash so it cannot be guessed by trying every number.
+PHONE_PEPPER=${secret(32)}
+
+# The SMS is simulated: the API returns the code instead of sending it.
+SIMULATE_SMS=true
+# Password shared by the fictional staff accounts created by the seed.
+DEMO_STAFF_PASSWORD=${secret(9)}
+"""
+        println "Created ${file.canonicalPath}"
+    }
+}
