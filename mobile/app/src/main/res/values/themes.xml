@@ -23,6 +23,8 @@
         <item name="colorControlNormal">@color/ink</item>
         <item name="android:colorBackground">@color/paper</item>
         <item name="android:windowBackground">@color/paper</item>
+        <!-- The flower of the start screen becomes the first picture of the welcome page. -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/petal</item>
         <item name="android:textColorPrimary">@color/ink</item>
         <item name="android:textColorSecondary">@color/ink_soft</item>
         <item name="android:textColorHint">@color/ink_soft</item>
@@ -56,16 +58,16 @@
     <style name="Text.Display">
         <item name="android:fontFamily">@font/ruqaa_bold</item>
         <item name="fontFamily">@font/ruqaa_bold</item>
-        <item name="android:textSize">40sp</item>
-        <item name="lineHeight">52sp</item>
-        <item name="android:lineHeight" tools:targetApi="p">52sp</item>
+        <item name="android:textSize">54sp</item>
+        <item name="lineHeight">62sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">62sp</item>
     </style>
     <style name="Text.Title">
         <item name="android:fontFamily">@font/ruqaa_bold</item>
         <item name="fontFamily">@font/ruqaa_bold</item>
-        <item name="android:textSize">30sp</item>
-        <item name="lineHeight">40sp</item>
-        <item name="android:lineHeight" tools:targetApi="p">40sp</item>
+        <item name="android:textSize">34sp</item>
+        <item name="lineHeight">43sp</item>
+        <item name="android:lineHeight" tools:targetApi="p">43sp</item>
     </style>
     <style name="Text.Heading">
         <item name="android:fontFamily">@font/heading</item>
@@ -96,6 +98,7 @@
     <style name="Button.Primary" parent="Widget.Material3.Button">
         <item name="android:minHeight">56dp</item>
         <item name="android:textSize">17sp</item>
+        <item name="fontFamily">@font/readex_semibold</item>
         <item name="android:fontFamily">@font/readex_semibold</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:paddingStart">28dp</item>
@@ -105,6 +108,7 @@
     <style name="Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">56dp</item>
         <item name="android:textSize">17sp</item>
+        <item name="fontFamily">@font/readex_semibold</item>
         <item name="android:fontFamily">@font/readex_semibold</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:textColor">@color/ink</item>
@@ -117,6 +121,7 @@
         <item name="android:paddingEnd">12dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:textSize">16sp</item>
+        <item name="fontFamily">@font/readex_semibold</item>
         <item name="android:fontFamily">@font/readex_semibold</item>
         <item name="android:letterSpacing">0</item>
         <item name="android:textColor">@color/rose</item>
@@ -163,7 +168,26 @@
     </style>
 
     <style name="NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/blush</item>
+        <item name="android:color">@color/petal</item>
+        <item name="android:width">60dp</item>
+        <item name="android:height">34dp</item>
+        <item name="shapeAppearance">@style/Shape.PetalSmall</item>
+    </style>
+    <style name="NavText" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/readex_regular</item>
+        <item name="android:fontFamily">@font/readex_regular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="NavText.Open">
+        <item name="fontFamily">@font/readex_semibold</item>
+        <item name="android:fontFamily">@font/readex_semibold</item>
+    </style>
+
+    <!-- A wall of tiles cut in the shape of a petal. The picture is decorative: the topic is written next to it. -->
+    <style name="Tiles" parent="Widget.MaterialComponents.ShapeableImageView">
+        <item name="shapeAppearance">@style/Shape.Petal</item>
+        <item name="android:scaleType">fitXY</item>
+        <item name="android:importantForAccessibility">no</item>
     </style>
 
     <!-- One tappable line of a list. -->
