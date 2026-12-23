@@ -36,11 +36,22 @@
                 android:text="@string/health_chart"
                 android:layout_marginTop="16dp" />
 
-            <tn.chifaa.app.view.StemChartView
-                android:id="@+id/chart"
+            <FrameLayout
+                android:id="@+id/garden"
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:layout_marginTop="8dp" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/panel_blush"
+                android:paddingStart="12dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="14dp">
+
+                <tn.chifaa.app.view.GardenView
+                    android:id="@+id/chart"
+                    android:layout_width="match_parent"
+                    android:layout_height="216dp" />
+            </FrameLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/checkin"
@@ -78,7 +89,12 @@
                 style="@style/Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="12dp"
+                android:background="@drawable/panel_surface"
+                android:paddingStart="20dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="18dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/edit"

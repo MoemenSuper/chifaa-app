@@ -12,6 +12,7 @@ import tn.chifaa.app.Dates;
 import tn.chifaa.app.R;
 import tn.chifaa.app.data.Models;
 import tn.chifaa.app.databinding.ScreenHomeBinding;
+import tn.chifaa.app.view.TileDrawable;
 
 /** First page: a greeting, a question, and what makes sense today. */
 public class HomeScreen extends Screen {
@@ -34,6 +35,8 @@ public class HomeScreen extends Screen {
         ui.ask.setOnClickListener(v -> main().openTab(R.id.nav_chat));
         ui.checkin.setOnClickListener(v -> main().open(new CheckinScreen()));
         ui.openHealth.setOnClickListener(v -> main().open(new HealthScreen()));
+        tiles(ui.game, "Nutrition", 2);
+        tiles(ui.survey, "Emotional support", 1);
         ui.game.rowTitle.setText(R.string.game_title);
         ui.game.rowText.setText(R.string.game_text);
         ui.game.getRoot().setOnClickListener(v -> main().open(new GameListScreen()));
@@ -100,6 +103,7 @@ public class HomeScreen extends Screen {
             }
             Models.SheetSummary sheet = sheets.get((int) (LocalDate.now().toEpochDay() % sheets.size()));
             ui.readLabel.setText(topic == null ? R.string.read_today : R.string.read_fertility);
+            TileDrawable.show(ui.readTiles, sheet.topic, sheet.look(), 72);
             ui.readTitle.setText(sheet.title);
             ui.readTopic.setText(Codes.TOPIC.label(requireContext(), sheet.topic));
             ui.read.setOnClickListener(v -> main().open(SheetScreen.of(sheet.contentId)));

@@ -38,6 +38,8 @@ public class CheckinScreen extends Screen {
         showDate();
         ui.date.setOnClickListener(v -> pickDate());
         Codes.EFFECT.fillChips(ui.effects, List.of());
+        ui.effects.setOnCheckedStateChangeListener((group, ids) -> showPlant());
+        showPlant();
         ui.save.setOnClickListener(v -> save());
     }
 
@@ -58,16 +60,26 @@ public class CheckinScreen extends Screen {
         picker.addOnPositiveButtonClickListener(chosen -> {
             date = Instant.ofEpochMilli(chosen).atZone(ZoneOffset.UTC).toLocalDate();
             showDate();
+            showPlant();
         });
         picker.show(getParentFragmentManager(), "date");
     }
 
-    private void save() {
+    private Models.Checkin checkin() {
         Models.Checkin checkin = new Models.Checkin();
         checkin.checkinDate = date.toString();
         checkin.sideEffects = Codes.chosen(ui.effects);
+        return checkin;
+    }
+
+    /** One more leaf for each effect: the page explains the drawing of the health space without a word. */
+    private void showPlant() {
+        ui.plant.setCheckins(List.of(checkin()));
+    }
+
+    private void save() {
         ui.save.setEnabled(false);
-        run(app().api.addCheckin(checkin), saved -> {
+        run(app().api.addCheckin(checkin()), saved -> {
             say(R.string.saved);
             getParentFragmentManager().popBackStack();
         }, (code, message) -> {

@@ -106,7 +106,7 @@ public class FlowsTest {
         see(withId(R.id.checkin)).perform(scrollTo(), click());
         see(withText("Fatigue")).perform(click());
         see(withText("Sommeil difficile")).perform(click());
-        see(withId(R.id.save)).perform(scrollTo(), click());
+        see(withId(R.id.save)).perform(click());
 
         // The chart appears when the check-ins arrive, and moves the buttons below it.
         see(withId(R.id.chart));

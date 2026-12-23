@@ -48,7 +48,7 @@ public class HealthScreen extends Screen {
 
     private void show(List<Models.Checkin> checkins) {
         boolean any = !checkins.isEmpty();
-        visible(ui.chart, any);
+        visible(ui.garden, any);
         visible(ui.historyTitle, any);
         ui.chartLabel.setText(any ? R.string.health_chart : R.string.health_never);
         ui.chart.setCheckins(checkins);
