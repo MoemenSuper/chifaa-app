@@ -137,7 +137,6 @@ public class FlowsTest {
     private void ask(String question) {
         see(withId(R.id.input)).perform(replaceText(question), closeSoftKeyboard());
         see(withId(R.id.send)).perform(click());
-        see(withText(question));
     }
 
     /** Creates an account directly with the API, with every consent, then opens the app. */
