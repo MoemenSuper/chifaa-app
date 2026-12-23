@@ -20,7 +20,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="-12dp"
-            android:layout_marginTop="8dp"
             android:textColor="@color/ink" />
 
         <tn.chifaa.app.view.WordView
@@ -28,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp" />
 
-        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="16dp" />
+        <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="4dp" />
 
         <TextView
             style="@style/Text.Title"
@@ -49,7 +48,7 @@
             style="@style/Text.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/panel_wine"
             android:paddingStart="20dp"
             android:paddingTop="14dp"
@@ -64,7 +63,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/start"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="12dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/login"
