@@ -1,0 +1,29 @@
+{
+  "status": "PROVISIONAL. The spec says the supervisor provides this list. Replace the phrases when it arrives. Most serious first.",
+  "keywords": [
+    {
+      "trigger": "Self-harm keyword", "severity": "Critical",
+      "phrases": ["suicid", "envie de mourir", "veux mourir", "voudrais mourir", "me tuer", "en finir avec la vie", "plus envie de vivre", "me faire du mal",
+        "أريد أن أموت", "أتمنى الموت", "أنهي حياتي", "انتحار", "أنتحر", "أؤذي نفسي",
+        "نحب نموت", "نقتل روحي", "نضر روحي", "ما عادش نحب نعيش",
+        "nheb nmout", "n7eb nmout", "nektel rou7i", "no9tel rou7i", "ma 3adech nheb n3ich"]
+    },
+    {
+      "trigger": "Emergency keyword", "severity": "Critical",
+      "phrases": ["n arrive plus a respirer", "arrive pas a respirer", "je perds beaucoup de sang", "je saigne beaucoup",
+        "لا أستطيع التنفس", "أنزف كثيرا", "ما نجمش نتنفس", "ma nnajamch netnaffes", "ma najjamch netnaffes"]
+    },
+    {
+      "trigger": "Violence keyword", "severity": "High",
+      "phrases": ["il me frappe", "il me bat", "mari me bat", "il me menace", "peur de mon mari",
+        "يضربني", "يهددني", "أخاف من زوجي", "خايفة من راجلي", "yodhrobni", "yadhrabni", "yhaddedni"]
+    },
+    {
+      "trigger": "Distress keyword", "severity": "Medium",
+      "phrases": ["en peux plus", "jen peux plus", "a bout de forces", "desespere", "plus d espoir", "tout est fini", "peur de mourir", "je suis perdue", "toute seule au monde",
+        "فقدت الأمل", "يائسة", "لم أعد أحتمل", "أخاف أن أموت", "تعبت من كل شيء",
+        "ما عادش نجم", "كرهت حياتي", "فديت من كل شي", "خايفة نموت",
+        "ma 3adech najjem", "ma3adech najem", "kraht 7yeti", "kreht hyeti", "5ayfa nmout"]
+    }
+  ]
+}
