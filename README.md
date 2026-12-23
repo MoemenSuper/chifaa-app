@@ -4,7 +4,9 @@ Application mobile d'accompagnement pour les femmes touchées par le cancer du s
 
 Projet étudiant (équipe de 3). Toutes les données sont **fictives**.
 
-![Accueil, espace santé, compagnon, et accueil en arabe la nuit](docs/images/apercu.jpg)
+Le mot شفاء s'écrit avec cinq signes, et la rose sauvage de Zaghouan (*nesri*) a cinq pétales : dans l'application, les pétales remplacent les signes. Le même pétale dessine aussi les carreaux de la bibliothèque et les fleurs des bilans ([ADR 0010](docs/adr/0010-one-petal-draws-everything.md)).
+
+![Page de bienvenue, accueil, bibliothèque, et accueil en arabe la nuit](docs/images/apercu.jpg)
 
 ## Statut
 

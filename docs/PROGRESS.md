@@ -5,16 +5,17 @@ One entry per work session, newest first. Done / Next / Blocked.
 ## 2026-12-23
 
 **Done**
-- Decisions written down: ADR 0001 to 0009. Everything is in Java: the app (0003) and the API (0004).
+- Decisions written down: ADR 0001 to 0010. Everything is in Java: the app (0003) and the API (0004).
 - Database: 21 tables, 25 foreign keys, seeded with fictional data. Data model and data dictionary in `docs/database/`.
 - API: sign-up with a simulated SMS, consents, health space, library, directory, companion, quizzes, survey, export and deletion of personal data, and everything the team pages need. 49 paths, described in `docs/api/openapi.json`.
 - Android app: modules M1 to M9, in French and Arabic, light and dark, with adjustable text size, app lock and offline reading.
+- Second design pass (ADR 0010): the name written with petals, a wall of tiles for the library, check-ins as a garden, new icons and palette, on the app and on the staff page.
 - Back-office web page for the five roles (B1 to B7) at `/backoffice/`.
 - Tests: 82 on the API, 5 on the emulator (sign-up, minor, check-in, distress, dosage). Android lint reports no error.
 
 **Checked by hand on the emulator**: most screens in French, the main ones in Arabic and in dark mode, the largest text size, the app without a network, the lock, the JSON export to a file, the withdrawal of a consent.
 
-**Not looked at yet**: the list of past conversations, the end of the survey, the CSV export, and the health and quiz pages in Arabic.
+**Not looked at yet**: the list of past conversations, the end of the survey, the CSV export, and the health and quiz pages in Arabic. After the second design pass, the app lock, the offline mode and the care form were not looked at again.
 
 **Next**
 - Each member reads one part and explains it to the others: `db/`, `api/`, `mobile/`.
