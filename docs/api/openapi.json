@@ -1,0 +1,2896 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CHIFAA API",
+    "description": "Student project. Fictional data only. No diagnosis, no dosage.",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "security": [
+    {
+      "token": []
+    }
+  ],
+  "paths": {
+    "/staff/safety-events/{id}": {
+      "put": {
+        "tags": [
+          "B3 Safety queue"
+        ],
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/organisations/{id}": {
+      "put": {
+        "tags": [
+          "B4 Directory management"
+        ],
+        "operationId": "edit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/staff/contents/{id}": {
+      "put": {
+        "tags": [
+          "B2 Content approval"
+        ],
+        "operationId": "edit_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SheetBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sheet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "tags": [
+          "M2 Profile"
+        ],
+        "operationId": "read",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "M2 Profile"
+        ],
+        "operationId": "update_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/health": {
+      "get": {
+        "tags": [
+          "M3 Health space"
+        ],
+        "operationId": "read_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthProfile"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "M3 Health space"
+        ],
+        "operationId": "save",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthProfile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthProfile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/safety-events/{id}/assign": {
+      "post": {
+        "tags": [
+          "B3 Safety queue"
+        ],
+        "operationId": "assign",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Event"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/requests/{id}/delete-account": {
+      "post": {
+        "tags": [
+          "B5-B6 Data steward"
+        ],
+        "operationId": "deleteAccount",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/staff/requests/{id}/close": {
+      "post": {
+        "tags": [
+          "B5-B6 Data steward"
+        ],
+        "operationId": "close",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/staff/requests/incident": {
+      "post": {
+        "tags": [
+          "B5-B6 Data steward"
+        ],
+        "operationId": "reportIncident",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/staff/organisations": {
+      "get": {
+        "tags": [
+          "B4 Directory management"
+        ],
+        "operationId": "list",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Service"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "B4 Directory management"
+        ],
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/staff/organisations/{id}/verify": {
+      "post": {
+        "tags": [
+          "B4 Directory management"
+        ],
+        "operationId": "verify",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/staff/login": {
+      "post": {
+        "tags": [
+          "B1 Staff accounts"
+        ],
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/login/code": {
+      "post": {
+        "tags": [
+          "B1 Staff accounts"
+        ],
+        "operationId": "secondFactor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/contents": {
+      "get": {
+        "tags": [
+          "B2 Content approval"
+        ],
+        "operationId": "list_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Sheet"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "B2 Content approval"
+        ],
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SheetBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sheet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/contents/{id}/retire": {
+      "post": {
+        "tags": [
+          "B2 Content approval"
+        ],
+        "operationId": "retire",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/staff/contents/{id}/approve": {
+      "post": {
+        "tags": [
+          "B2 Content approval"
+        ],
+        "operationId": "approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Approval"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sheet"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/accounts": {
+      "get": {
+        "tags": [
+          "B1 Staff accounts"
+        ],
+        "operationId": "accounts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "B1 Staff accounts"
+        ],
+        "operationId": "create_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/staff/accounts/{id}/{state}": {
+      "post": {
+        "tags": [
+          "B1 Staff accounts"
+        ],
+        "operationId": "setActive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/me/survey": {
+      "get": {
+        "tags": [
+          "M9 Survey"
+        ],
+        "operationId": "state",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurveyState"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "M9 Survey"
+        ],
+        "operationId": "answer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurveyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/me/requests": {
+      "get": {
+        "tags": [
+          "M7 My data"
+        ],
+        "operationId": "requests",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "M7 My data"
+        ],
+        "operationId": "request",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestBodyType"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataRequest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/health/checkins": {
+      "get": {
+        "tags": [
+          "M3 Health space"
+        ],
+        "operationId": "checkins",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Checkin"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "M3 Health space"
+        ],
+        "operationId": "addCheckin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckinBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkin"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/consents": {
+      "get": {
+        "tags": [
+          "M7 My data"
+        ],
+        "operationId": "consents",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Consent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "M7 My data"
+        ],
+        "operationId": "give",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/me/consents/{id}/withdraw": {
+      "post": {
+        "tags": [
+          "M7 My data"
+        ],
+        "operationId": "withdraw",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/game/modules/{id}/attempts": {
+      "post": {
+        "tags": [
+          "M8 Game"
+        ],
+        "operationId": "start",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Answers"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Started"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/game/attempts/{id}/finish": {
+      "post": {
+        "tags": [
+          "M8 Game"
+        ],
+        "operationId": "finish",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "fr"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Answers"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat/messages": {
+      "post": {
+        "tags": [
+          "M5 Companion"
+        ],
+        "operationId": "ask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Question"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exchange"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat/messages/{id}/feedback": {
+      "post": {
+        "tags": [
+          "M5 Companion"
+        ],
+        "operationId": "rate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Rating"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "tags": [
+          "M1 Sign-up and login"
+        ],
+        "operationId": "verify_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Verified"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "M1 Sign-up and login"
+        ],
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Registered"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/code": {
+      "post": {
+        "tags": [
+          "M1 Sign-up and login"
+        ],
+        "operationId": "sendCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeSent"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/safety-events": {
+      "get": {
+        "tags": [
+          "B3 Safety queue"
+        ],
+        "operationId": "list_2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Event"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/safety-events/{id}/messages": {
+      "get": {
+        "tags": [
+          "B3 Safety queue"
+        ],
+        "operationId": "messages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Flagged"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/safety-events/reviewers": {
+      "get": {
+        "tags": [
+          "B3 Safety queue"
+        ],
+        "operationId": "reviewers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/requests": {
+      "get": {
+        "tags": [
+          "B5-B6 Data steward"
+        ],
+        "operationId": "requests_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataRequest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/requests/{id}/identity": {
+      "get": {
+        "tags": [
+          "B5-B6 Data steward"
+        ],
+        "operationId": "identity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Identity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/me": {
+      "get": {
+        "tags": [
+          "B1 Staff accounts"
+        ],
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/dashboard": {
+      "get": {
+        "tags": [
+          "B7 Dashboard"
+        ],
+        "operationId": "read_2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/consents": {
+      "get": {
+        "tags": [
+          "B5-B6 Data steward"
+        ],
+        "operationId": "consents_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Consent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/answers": {
+      "get": {
+        "tags": [
+          "B2 Content approval"
+        ],
+        "operationId": "answers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RatedAnswer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/staff/access-log": {
+      "get": {
+        "tags": [
+          "B5-B6 Data steward"
+        ],
+        "operationId": "accessLog",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LogEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/organisations": {
+      "get": {
+        "tags": [
+          "M6 Directory"
+        ],
+        "operationId": "list_3",
+        "parameters": [
+          {
+            "name": "governorate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "serviceType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Organisation"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/export": {
+      "get": {
+        "tags": [
+          "M7 My data"
+        ],
+        "operationId": "export",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/help-resources": {
+      "get": {
+        "tags": [
+          "M5 Companion"
+        ],
+        "operationId": "help",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HelpResource"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/game/modules": {
+      "get": {
+        "tags": [
+          "M8 Game"
+        ],
+        "operationId": "list_4",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "fr"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ModuleSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/game/modules/{id}": {
+      "get": {
+        "tags": [
+          "M8 Game"
+        ],
+        "operationId": "read_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "fr"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Module"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contents": {
+      "get": {
+        "tags": [
+          "M4 Library"
+        ],
+        "operationId": "list_5",
+        "parameters": [
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Summary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contents/{id}": {
+      "get": {
+        "tags": [
+          "M4 Library"
+        ],
+        "operationId": "read_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Content"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat/sessions": {
+      "get": {
+        "tags": [
+          "M5 Companion"
+        ],
+        "operationId": "sessions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Session"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat/sessions/{id}": {
+      "get": {
+        "tags": [
+          "M5 Companion"
+        ],
+        "operationId": "messages_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Message"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EventBody": {
+        "properties": {
+          "event_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_taken": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string"
+          },
+          "referral_outcome": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_status"
+        ]
+      },
+      "Event": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "user_pid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reviewer_id": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string"
+          },
+          "trigger_type": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "action_taken": {
+            "type": "string"
+          },
+          "event_status": {
+            "type": "string"
+          },
+          "flagged_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resolved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "referral_outcome": {
+            "type": "string"
+          },
+          "resolution_hours": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "ServiceBody": {
+        "properties": {
+          "org_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "service_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "governorate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contact_phone": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "address": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "service_languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "cost",
+          "governorate",
+          "org_name",
+          "service_languages",
+          "service_type",
+          "verification_method"
+        ]
+      },
+      "SheetBody": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "content_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "content_text",
+          "language",
+          "source_reference",
+          "source_type",
+          "title",
+          "topic"
+        ]
+      },
+      "Sheet": {
+        "properties": {
+          "content_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "content_text": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "source_reference": {
+            "type": "string"
+          },
+          "evidence_level": {
+            "type": "string"
+          },
+          "local_applicability": {
+            "type": "string"
+          },
+          "content_version": {
+            "type": "string"
+          },
+          "approval_status": {
+            "type": "string"
+          },
+          "clinical_reviewer": {
+            "type": "string"
+          },
+          "review_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "superseded_by": {
+            "type": "string"
+          },
+          "is_fictional": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ProfileBody": {
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 0
+          },
+          "age_band": {
+            "type": "string",
+            "minLength": 1
+          },
+          "governorate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preferred_language": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "age_band",
+          "governorate",
+          "preferred_language"
+        ]
+      },
+      "Profile": {
+        "properties": {
+          "display_name": {
+            "type": "string"
+          },
+          "age_band": {
+            "type": "string"
+          },
+          "governorate": {
+            "type": "string"
+          },
+          "preferred_language": {
+            "type": "string"
+          },
+          "registration_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "consents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "consent_version": {
+            "type": "string"
+          }
+        }
+      },
+      "HealthProfile": {
+        "properties": {
+          "cancer_type": {
+            "type": "string"
+          },
+          "care_phase": {
+            "type": "string"
+          },
+          "diagnosis_period_band": {
+            "type": "string"
+          },
+          "diagnosis_year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "facility_type": {
+            "type": "string"
+          },
+          "fertility_info_interest": {
+            "type": "boolean"
+          },
+          "treatment_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "AssignBody": {
+        "properties": {
+          "reviewer_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reviewer_id"
+        ]
+      },
+      "CloseBody": {
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "IncidentBody": {
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inpdp_notified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "CheckBody": {
+        "properties": {
+          "verification_method": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "verification_method"
+        ]
+      },
+      "LoginBody": {
+        "properties": {
+          "login": {
+            "type": "string",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "login",
+          "password"
+        ]
+      },
+      "LoginResult": {
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "ticket": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "CodeBody": {
+        "properties": {
+          "ticket": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "ticket"
+        ]
+      },
+      "Approval": {
+        "properties": {
+          "expiry_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidence_level": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_applicability": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "evidence_level",
+          "expiry_date",
+          "local_applicability"
+        ]
+      },
+      "NewAccount": {
+        "properties": {
+          "staff_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "login": {
+            "type": "string",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 12
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "login",
+          "password",
+          "role",
+          "staff_id"
+        ]
+      },
+      "SurveyBody": {
+        "properties": {
+          "unmet_needs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "support_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "chifaa_satisfaction": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 5,
+            "minimum": 1
+          },
+          "open_comments": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "support_sources",
+          "unmet_needs"
+        ]
+      },
+      "RequestBodyType": {
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_type"
+        ]
+      },
+      "DataRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "record_type": {
+            "type": "string"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "closed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "outcome": {
+            "type": "string"
+          }
+        }
+      },
+      "CheckinBody": {
+        "properties": {
+          "checkin_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "side_effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "checkin_date",
+          "side_effects"
+        ]
+      },
+      "Checkin": {
+        "properties": {
+          "checkin_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "checkin_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "side_effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ConsentBody": {
+        "properties": {
+          "consent_purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consent_version": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "consent_purpose",
+          "consent_version"
+        ]
+      },
+      "Answers": {
+        "properties": {
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "required": [
+          "choices"
+        ]
+      },
+      "Started": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pre_score": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Correction": {
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "chosen": {
+            "type": "string"
+          },
+          "correct": {
+            "type": "string"
+          },
+          "right": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      },
+      "Result": {
+        "properties": {
+          "pre_score": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quiz_score": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "corrections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Correction"
+            }
+          }
+        }
+      },
+      "Question": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "Exchange": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "question": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "reply": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "DISTRESS",
+              "MEDICAL_LIMIT",
+              "ANSWER",
+              "NO_MATCH"
+            ]
+          },
+          "content_title": {
+            "type": "string"
+          }
+        }
+      },
+      "Message": {
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sender_role": {
+            "type": "string"
+          },
+          "message_timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message_text": {
+            "type": "string"
+          },
+          "detected_language": {
+            "type": "string"
+          },
+          "topic_tag": {
+            "type": "string"
+          },
+          "distress_flag": {
+            "type": "boolean"
+          },
+          "content_id": {
+            "type": "string"
+          },
+          "user_feedback": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Rating": {
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 5,
+            "minimum": 1
+          }
+        }
+      },
+      "VerifyBody": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "phone"
+        ]
+      },
+      "Verified": {
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "signup_token": {
+            "type": "string"
+          }
+        }
+      },
+      "RegisterBody": {
+        "properties": {
+          "signup_token": {
+            "type": "string",
+            "minLength": 1
+          },
+          "age_confirmed": {
+            "type": "boolean"
+          },
+          "age_band": {
+            "type": "string",
+            "minLength": 1
+          },
+          "governorate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preferred_language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 0
+          },
+          "consent_version": {
+            "type": "string"
+          },
+          "service_consent": {
+            "type": "boolean"
+          },
+          "health_consent": {
+            "type": "boolean"
+          },
+          "survey_consent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "age_band",
+          "consent_version",
+          "governorate",
+          "preferred_language",
+          "signup_token"
+        ]
+      },
+      "Registered": {
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "PhoneBody": {
+        "properties": {
+          "phone": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      },
+      "CodeSent": {
+        "properties": {
+          "simulated": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "Flagged": {
+        "properties": {
+          "message_timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message_text": {
+            "type": "string"
+          },
+          "detected_language": {
+            "type": "string"
+          }
+        }
+      },
+      "Identity": {
+        "properties": {
+          "phone_number": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          }
+        }
+      },
+      "Service": {
+        "properties": {
+          "org_id": {
+            "type": "string"
+          },
+          "org_name": {
+            "type": "string"
+          },
+          "service_type": {
+            "type": "string"
+          },
+          "governorate": {
+            "type": "string"
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "string"
+          },
+          "verified_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "verification_method": {
+            "type": "string"
+          },
+          "service_languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "needs_check": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Me": {
+        "properties": {
+          "staff_id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      },
+      "Dashboard": {
+        "properties": {
+          "active_users": {
+            "type": "number",
+            "format": "double"
+          },
+          "average_rating": {
+            "type": "number",
+            "format": "double"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Figure"
+            }
+          },
+          "safety_events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Figure"
+            }
+          }
+        }
+      },
+      "Figure": {
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "Consent": {
+        "properties": {
+          "consent_id": {
+            "type": "string"
+          },
+          "user_pid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "consent_purpose": {
+            "type": "string"
+          },
+          "consent_version": {
+            "type": "string"
+          },
+          "consent_status": {
+            "type": "string"
+          },
+          "given_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "withdrawn_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "capture_method": {
+            "type": "string"
+          }
+        }
+      },
+      "RatedAnswer": {
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "message_timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "content_id": {
+            "type": "string"
+          },
+          "user_feedback": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Account": {
+        "properties": {
+          "staff_id": {
+            "type": "string"
+          },
+          "login": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "mfa_enabled": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "LogEntry": {
+        "properties": {
+          "accessed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "staff_id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "record_ref": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      },
+      "Organisation": {
+        "properties": {
+          "org_id": {
+            "type": "string"
+          },
+          "org_name": {
+            "type": "string"
+          },
+          "service_type": {
+            "type": "string"
+          },
+          "governorate": {
+            "type": "string"
+          },
+          "contact_phone": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "string"
+          },
+          "verified_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "service_languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SurveyState": {
+        "properties": {
+          "survey_wave": {
+            "type": "string"
+          },
+          "answered": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HelpResource": {
+        "properties": {
+          "name_fr": {
+            "type": "string"
+          },
+          "name_ar": {
+            "type": "string"
+          },
+          "detail_fr": {
+            "type": "string"
+          },
+          "detail_ar": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        }
+      },
+      "ModuleSummary": {
+        "properties": {
+          "module_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "best_score": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "first_score": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Module": {
+        "properties": {
+          "module_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "lesson": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            }
+          }
+        }
+      },
+      "Summary": {
+        "properties": {
+          "content_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "is_fictional": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Content": {
+        "properties": {
+          "content_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "content_text": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "source_reference": {
+            "type": "string"
+          },
+          "evidence_level": {
+            "type": "string"
+          },
+          "content_version": {
+            "type": "string"
+          },
+          "review_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "is_fictional": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Session": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "first_message": {
+            "type": "string"
+          },
+          "message_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "token": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
