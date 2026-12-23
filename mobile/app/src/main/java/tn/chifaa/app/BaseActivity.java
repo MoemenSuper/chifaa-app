@@ -2,6 +2,7 @@ package tn.chifaa.app;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
@@ -48,14 +49,17 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     /** Keeps the content of a view clear of the status bar, the navigation bar and the keyboard. */
     public static void avoidBars(View view, boolean top, boolean bottom) {
-        int left = view.getPaddingLeft();
-        int up = view.getPaddingTop();
-        int right = view.getPaddingRight();
-        int down = view.getPaddingBottom();
+        // The padding of the layout file. Read at the first call, not before: asking for it earlier
+        // makes Android settle left and right before it knows that the page is in Arabic.
+        Rect own = new Rect(-1, 0, 0, 0);
         ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            if (own.left < 0) {
+                own.set(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), v.getPaddingBottom());
+            }
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
                     | WindowInsetsCompat.Type.ime());
-            v.setPadding(left + bars.left, up + (top ? bars.top : 0), right + bars.right, down + (bottom ? bars.bottom : 0));
+            v.setPadding(own.left + bars.left, own.top + (top ? bars.top : 0),
+                    own.right + bars.right, own.bottom + (bottom ? bars.bottom : 0));
             return insets;
         });
         ViewCompat.requestApplyInsets(view);
