@@ -3,11 +3,6 @@
 .env.*
 !.env.example
 
-# Private tooling, kept out of the public repo
-AGENTS.md
-CLAUDE.md
-.claude/
-
 # OS junk
 .DS_Store
 Thumbs.db
