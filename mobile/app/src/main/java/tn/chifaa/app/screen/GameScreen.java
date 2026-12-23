@@ -1,5 +1,6 @@
 package tn.chifaa.app.screen;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -9,10 +10,12 @@ import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
 import tn.chifaa.app.BaseActivity;
+import tn.chifaa.app.Codes;
 import tn.chifaa.app.R;
 import tn.chifaa.app.data.Models;
 import tn.chifaa.app.databinding.ItemCheckinBinding;
 import tn.chifaa.app.databinding.ScreenGameBinding;
+import tn.chifaa.app.view.TileDrawable;
 
 /** M8. One quiz: questions, lesson, the same questions, then the explanations. The API computes the score. */
 public class GameScreen extends Screen {
@@ -36,15 +39,22 @@ public class GameScreen extends Screen {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         ui = ScreenGameBinding.bind(view);
         BaseActivity.avoidBars(ui.content, true, false);
-        header(ui.header, R.string.game_list_title);
+        TileDrawable.show(ui.tiles, pattern(requireContext(), argument(ID)), argument(ID).hashCode(), 96);
+        ui.back.setOnClickListener(v -> getParentFragmentManager().popBackStack());
         load();
+    }
+
+    /** Each quiz always wears the same tiles, in the list and on its own page. */
+    static String pattern(Context context, String id) {
+        List<String> topics = Codes.TOPIC.codes(context);
+        return topics.get(Math.floorMod(id.hashCode(), topics.size()));
     }
 
     private void load() {
         ui.state.loading();
         run(app().api.game(argument(ID), language()), loaded -> {
             game = loaded;
-            ui.header.title.setText(game.title);
+            ui.title.setText(game.title);
             question();
         }, (code, message) -> ui.state.error(message, this::load));
     }

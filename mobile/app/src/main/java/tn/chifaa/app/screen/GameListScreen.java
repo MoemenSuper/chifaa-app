@@ -28,6 +28,7 @@ public class GameListScreen extends Screen {
         visible(ui.intro, true);
         rows = new Rows<>(R.layout.item_row, (line, game) -> {
             ItemRowBinding row = ItemRowBinding.bind(line);
+            tiles(row, GameScreen.pattern(requireContext(), game.moduleId), game.moduleId.hashCode());
             row.rowTitle.setText(game.title);
             row.rowText.setText(game.bestScore == null ? getString(R.string.game_not_started)
                     : getString(R.string.game_best, game.bestScore));
