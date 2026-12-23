@@ -10,6 +10,7 @@ import tn.chifaa.app.Dates;
 import tn.chifaa.app.R;
 import tn.chifaa.app.data.Models;
 import tn.chifaa.app.databinding.ScreenSheetBinding;
+import tn.chifaa.app.view.TileDrawable;
 
 /** M4. One sheet. Once read, it stays available without a network until it expires. */
 public class SheetScreen extends Screen {
@@ -28,7 +29,7 @@ public class SheetScreen extends Screen {
     public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         ui = ScreenSheetBinding.bind(view);
         BaseActivity.avoidBars(ui.content, true, false);
-        header(ui.header, R.string.library_title);
+        ui.back.setOnClickListener(v -> getParentFragmentManager().popBackStack());
         load();
     }
 
@@ -56,8 +57,8 @@ public class SheetScreen extends Screen {
     private void show(Models.Sheet sheet) {
         ui.state.hide();
         visible(ui.body, true);
-        ui.header.title.setText(sheet.title);
-        ui.header.title.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        TileDrawable.show(ui.tiles, sheet.topic, sheet.look(), 112);
+        ui.title.setText(sheet.title);
         ui.topic.setText(Codes.TOPIC.label(requireContext(), sheet.topic));
         visible(ui.fictional, sheet.isFictional);
         ui.text.setText(sheet.contentText);
