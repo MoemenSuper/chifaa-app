@@ -12,3 +12,15 @@ CLAUDE.md
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Java / Gradle / Android
+.gradle/
+build/
+out/
+local.properties
+*.iml
+.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
