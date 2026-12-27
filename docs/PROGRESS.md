@@ -2,6 +2,15 @@
 
 One entry per work session, newest first. Done / Next / Blocked.
 
+## 2026-12-27
+
+**Done**
+- `docker compose up` refused `compose.yaml` (a colon without quotes). Fixed: installing on a new computer was blocked at step 1.
+- Companion: "je veux en finir" and two similar phrases did not open the help card. Added, with tests. The list is still PROVISIONAL.
+- Arabic: addresses and phone numbers were shown in the wrong order. Fixed; the app builds, but the page was not looked at again on a phone.
+
+**Next**: same list as on 2026-12-23.
+
 ## 2026-12-23
 
 **Done**

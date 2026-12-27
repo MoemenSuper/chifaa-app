@@ -79,7 +79,7 @@ cd api
 .\gradlew test
 ```
 
-82 tests : droits de chaque rôle, accords, inscription, données de santé, compagnon, contraintes de la base. La base Docker doit être démarrée ; les tests utilisent une base séparée.
+85 tests : droits de chaque rôle, accords, inscription, données de santé, compagnon, contraintes de la base. La base Docker doit être démarrée ; les tests utilisent une base séparée.
 
 ```powershell
 cd mobile
