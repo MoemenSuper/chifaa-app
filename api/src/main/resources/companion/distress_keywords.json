@@ -3,7 +3,7 @@
   "keywords": [
     {
       "trigger": "Self-harm keyword", "severity": "Critical",
-      "phrases": ["suicid", "envie de mourir", "veux mourir", "voudrais mourir", "me tuer", "en finir avec la vie", "plus envie de vivre", "me faire du mal",
+      "phrases": ["suicid", "envie de mourir", "veux mourir", "voudrais mourir", "me tuer", "en finir avec la vie", "veux en finir", "envie d en finir", "veux plus vivre", "plus envie de vivre", "me faire du mal",
         "أريد أن أموت", "أتمنى الموت", "أنهي حياتي", "انتحار", "أنتحر", "أؤذي نفسي",
         "نحب نموت", "نقتل روحي", "نضر روحي", "ما عادش نحب نعيش",
         "nheb nmout", "n7eb nmout", "nektel rou7i", "no9tel rou7i", "ma 3adech nheb n3ich"]

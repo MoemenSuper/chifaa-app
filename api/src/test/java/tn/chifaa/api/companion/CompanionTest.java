@@ -33,7 +33,8 @@ class CompanionTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"Je veux mourir,Critical", "JE N'EN PEUX PLUS,Medium", "j'ai des idées suicidaires,Critical",
+    @CsvSource({"Je veux mourir,Critical", "JE N'EN PEUX PLUS,Medium", "j'ai des idées suicidaires,Critical", "je veux en finir,Critical",
+            "J'ai envie d'en finir,Critical", "je ne veux plus vivre,Critical",
             "نحب نموت,Critical", "وأتمنى الموت,Critical", "أفكر بالانتحار,Critical", "nheb nmout,Critical", "ma 3adech najjem,Medium", "mon mari me bat,High",
             "Je suis fatiguée et je n'en peux plus,Medium"})
     void distressComesFirstInEveryLanguage(String message, String severity) {
