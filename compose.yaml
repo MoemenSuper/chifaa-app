@@ -5,7 +5,7 @@ services:
     container_name: chifaa-db
     environment:
       POSTGRES_USER: chifaa
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run: gradlew createEnv (in api/)}
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?run gradlew createEnv in api/}"
       POSTGRES_DB: chifaa
       TZ: UTC
     ports:
