@@ -62,7 +62,7 @@
     <string name="phone_title">رقمك</string>
     <string name="phone_text">يُستعمل فقط للتعرف عليك. ستتلقين رمزا.</string>
     <string name="phone_hint">رقم الهاتف</string>
-    <string name="phone_demo">للتجربة: استعملي رقما وهميا يبدأ بـ 00، مثل 00 123 456.</string>
+    <string name="phone_demo">للتجربة: استعملي رقما وهميا يبدأ بـ 00، مثل \u206600 123 456\u2069.</string>
     <string name="send_code">استلام الرمز</string>
     <string name="code_title">الرمز المستلم</string>
     <string name="code_hint">رمز من 6 أرقام</string>

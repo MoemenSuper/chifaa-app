@@ -127,8 +127,7 @@ public class DirectoryScreen extends Screen {
             lines.add(line(R.string.directory_address, service.address));
         }
         if (service.contactPhone != null) {
-            // Keeps "+216" on the left of the number in Arabic.
-            lines.add(line(R.string.directory_phone, "\u2066" + service.contactPhone + "\u2069"));
+            lines.add(line(R.string.directory_phone, service.contactPhone));
         }
         lines.add(line(R.string.directory_languages, Codes.LANGUAGE.labels(requireContext(), service.serviceLanguages)));
         if (service.cost != null) {
@@ -144,7 +143,8 @@ public class DirectoryScreen extends Screen {
         dialog.show();
     }
 
+    /** The two invisible signs keep the order of "9, rue..." and "+216..." inside an Arabic line. */
     private String line(int label, String value) {
-        return getString(R.string.label_value, getString(label), value);
+        return getString(R.string.label_value, getString(label), "\u2068" + value + "\u2069");
     }
 }
